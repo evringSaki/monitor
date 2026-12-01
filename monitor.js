@@ -730,38 +730,21 @@ async function pushPlusAll(title, content) {
   return a || b || c;
 }
 
-// 微信版商品清单：商品名是可点链接，价格/库存/限购齐全（QQ 通道发不了的这里全有）
-// 活动页定位链接：参数取自官方 App 分享链接模板
-//   link=<sku>      要定位的商品
-//   linkGroup       活动分组 id（固定）
-//   linkStage       场次 id（随场次变化，用当前场次）
-// 必须用 pro.m.jd.com 实时页；h5static 是静态缓存，会提示"页面信息非最新"
-// 京东 App 深链（官方 openapp scheme）：点开直达商品详情页，skuId 逐个替换即可
-// 例：openapp.jdmobile://virtual?params={"category":"jump","des":"productDetail","skuId":"100436404130",...}
+// 商品链接：用商品详情页（openapp 深链单条约 300 字符，几十个商品就会超过 PushPlus 2 万字上限）
 function buildDeepLink(sku) {
-  return 'openapp.jdmobile://virtual?params=' + JSON.stringify({
-    category: 'jump',
-    des: 'productDetail',
-    skuId: String(sku),
-    source_type: 'tongtianta',
-    pdExtFlagSpu: { channelParam: { channelId: '1000002033' } },
-    yrqNew: '1',
-    isFromOpenApp: true,
-    firstEnterDetail: '0',
-    eventId: 'Babel_H5FirstClick',
-  });
+  return 'https://item.m.jd.com/product/' + sku + '.html';
 }
 
-// HTML 属性里要转义引号（scheme 本身含大量 "）
+// HTML 属性转义（链接里可能含特殊字符）
 function escAttr(s) {
   return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }
-// 二维码页：点开才加载二维码，不占消息体积
+
+// 二维码页：只传 sku，页面自己拼详情页链接（不把整条链接塞进 URL，节省消息长度）
 function qrPageUrl(p) {
   const q = new URLSearchParams();
   q.set('sku', p.sku);
   q.set('name', String(p.name || '').slice(0, 18));
-  q.set('url', buildDeepLink(p.sku));
   return 'https://evringsaki.github.io/monitor/qr.html?' + q.toString();
 }
 
@@ -1011,7 +994,8 @@ async function main() {
     // 微信（PushPlus）通道：完整版——名称可点链接 + 价格/库存/限购
     // 推送清单里每个商品都附「二维码 · 链接」（点开二维码页，不占消息体积）
     const newSkuSet = new Set(listAll.map(x => x.sku));
-    let wxBody = productsHtml(listAll.slice(0, 50), newSkuSet) + (totalN > 50 ? `<br>...等共 ${totalN} 个` : '');
+    // 50 条约 17k 字符，再叠加变价段就可能超过 PushPlus 2 万字上限，故收敛到 40 条
+    let wxBody = productsHtml(listAll.slice(0, 40), newSkuSet) + (totalN > 40 ? `<br>...等共 ${totalN} 个` : '');
     // 同一轮还有变价：追加"变动"段（旧逻辑用 else-if，上新出现时变价被吞且快照已更新，永远丢失）
     if (hasPrice) {
       wxBody += `<br>——<br>💰 <b>变价 ${ev.priceChanged.length} 个</b><br>` +
