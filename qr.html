@@ -37,7 +37,19 @@ h1{font-size:15px;font-weight:600;margin:0 0 4px}
   var q = new URLSearchParams(location.search);
   var sku = q.get('sku') || '';
   var name = q.get('name') || '';
-  var url = q.get('url') || (sku ? 'https://item.m.jd.com/product/' + sku + '.html' : '');
+  // 京东 App 深链（与 monitor.js 的 buildDeepLink 保持一致）
+  function deepLink(s) {
+    return 'openapp.jdmobile://virtual?params=' + JSON.stringify({
+      category: 'jump', des: 'productDetail', skuId: String(s),
+      source_type: 'tongtianta',
+      pdExtFlagSpu: { channelParam: { channelId: '1000002033' } },
+      yrqNew: '1', isFromOpenApp: true, firstEnterDetail: '0',
+      eventId: 'Babel_H5FirstClick',
+    });
+  }
+  var url = q.get('url');
+  if (!url && sku) url = (q.get('t') === 'deep' ? deepLink(sku) : 'https://item.m.jd.com/product/' + sku + '.html');
+  url = url || '';
   document.getElementById('name').textContent = (name ? name + '  ' : '') + 'SKU ' + sku;
   document.getElementById('urlText').textContent = url;
   document.getElementById('openBtn').href = url;

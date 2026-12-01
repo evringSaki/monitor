@@ -730,22 +730,29 @@ async function pushPlusAll(title, content) {
   return a || b || c;
 }
 
-// 商品链接：用商品详情页（openapp 深链单条约 300 字符，几十个商品就会超过 PushPlus 2 万字上限）
+// 京东 App 深链（官方 openapp scheme）：点开直达商品详情页，skuId 逐个替换
 function buildDeepLink(sku) {
-  return 'https://item.m.jd.com/product/' + sku + '.html';
+  return 'openapp.jdmobile://virtual?params=' + JSON.stringify({
+    category: 'jump',
+    des: 'productDetail',
+    skuId: String(sku),
+    source_type: 'tongtianta',
+    pdExtFlagSpu: { channelParam: { channelId: '1000002033' } },
+    yrqNew: '1',
+    isFromOpenApp: true,
+    firstEnterDetail: '0',
+    eventId: 'Babel_H5FirstClick',
+  });
 }
 
-// HTML 属性转义（链接里可能含特殊字符）
+// HTML 属性转义（深链里含大量引号）
 function escAttr(s) {
   return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }
 
-// 二维码页：只传 sku，页面自己拼详情页链接（不把整条链接塞进 URL，节省消息长度）
+// 二维码页：只传 sku + t=deep，深链由页面自己拼（否则每条要多 300+ 字符）
 function qrPageUrl(p) {
-  const q = new URLSearchParams();
-  q.set('sku', p.sku);
-  q.set('name', String(p.name || '').slice(0, 18));
-  return 'https://evringsaki.github.io/monitor/qr.html?' + q.toString();
+  return 'https://evringsaki.github.io/monitor/qr.html?t=deep&sku=' + encodeURIComponent(p.sku);
 }
 
 // 同一商品常以不同 SKU 出现在时段/楼层与秒杀楼层（如 嘉士利牛肉薄脆饼：时段￥39.9 / 秒杀￥1），
@@ -773,8 +780,9 @@ function productsHtml(items, newSkus) {
     if (p.price) bits.push('￥' + p.price + (p.orig && p.orig !== p.price ? ' <s>日常价￥' + p.orig + '</s>' : ''));
     if (p.stock) bits.push('库存' + p.stock);
     if (p.limit) bits.push('限购' + p.limit);
+    // 单引号属性：深链里有大量双引号，用单引号可免去 &quot; 转义（每条省 100+ 字符）
     const tools = (linkSet && linkSet.has(p.sku))
-      ? ' · <a href="' + escAttr(qrPageUrl(p)) + '">二维码</a> · <a href="' + escAttr(buildDeepLink(p.sku)) + '">链接</a>'
+      ? " · <a href='" + qrPageUrl(p) + "'>二维码</a> · <a href='" + buildDeepLink(p.sku) + "'>链接</a>"
       : '';
     return (i + 1) + '. <a href="https://item.m.jd.com/product/' + p.sku + '.html">' + name + '</a><br>&nbsp;&nbsp;' + bits.join(' ｜ ') + tools;
   }).join('<br>');
@@ -786,7 +794,7 @@ function priceChangeHtml(list) {
   return list.map(c => {
     const og = c.orig ? `（日常价 ￥${c.orig}）` : '';
     const kindTag = c.kind === 'stage' ? '（时段价）' : '';
-    const tools = ` · <a href="${escAttr(qrPageUrl(c))}">二维码</a> · <a href="${escAttr(buildDeepLink(c.sku))}">链接</a>`;
+    const tools = ` · <a href='${qrPageUrl(c)}'>二维码</a> · <a href='${buildDeepLink(c.sku)}'>链接</a>`;
     return `· <a href="https://item.m.jd.com/product/${c.sku}.html">${c.name || '（未命名）'}</a>：￥${c.from}${og} → <b>￥${c.to}</b>${og}${kindTag}${tools}`;
   }).join('<br>');
 }
@@ -994,8 +1002,8 @@ async function main() {
     // 微信（PushPlus）通道：完整版——名称可点链接 + 价格/库存/限购
     // 推送清单里每个商品都附「二维码 · 链接」（点开二维码页，不占消息体积）
     const newSkuSet = new Set(listAll.map(x => x.sku));
-    // 50 条约 17k 字符，再叠加变价段就可能超过 PushPlus 2 万字上限，故收敛到 40 条
-    let wxBody = productsHtml(listAll.slice(0, 40), newSkuSet) + (totalN > 40 ? `<br>...等共 ${totalN} 个` : '');
+    // 深链较长：30 条约 14.6k 字符，叠加变价段仍在 PushPlus 2 万字上限内
+    let wxBody = productsHtml(listAll.slice(0, 30), newSkuSet) + (totalN > 30 ? `<br>...等共 ${totalN} 个` : '');
     // 同一轮还有变价：追加"变动"段（旧逻辑用 else-if，上新出现时变价被吞且快照已更新，永远丢失）
     if (hasPrice) {
       wxBody += `<br>——<br>💰 <b>变价 ${ev.priceChanged.length} 个</b><br>` +
