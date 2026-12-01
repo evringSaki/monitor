@@ -736,15 +736,25 @@ async function pushPlusAll(title, content) {
 //   linkGroup       活动分组 id（固定）
 //   linkStage       场次 id（随场次变化，用当前场次）
 // 必须用 pro.m.jd.com 实时页；h5static 是静态缓存，会提示"页面信息非最新"
-const LINK_GROUP = '25196962';
+// 京东 App 深链（官方 openapp scheme）：点开直达商品详情页，skuId 逐个替换即可
+// 例：openapp.jdmobile://virtual?params={"category":"jump","des":"productDetail","skuId":"100436404130",...}
 function buildDeepLink(sku) {
-  const m = String(PAGE_URL).match(/\/mall\/active\/([A-Za-z0-9]+)\//);
-  if (!m) return 'https://item.m.jd.com/product/' + sku + '.html';
-  const act = m[1];
-  const stageId = CURRENT_STAGE_ID || process.env.STAGE_ID || '';
-  const stage = stageId ? `&linkStage=${stageId}` : '';
-  return `https://pro.m.jd.com/mall/active/${act}/index.html`
-    + `?babelChannel=ttt1&link=${sku}&linkGroup=${LINK_GROUP}${stage}&fromHomePage=1&_ts=${Date.now()}`;
+  return 'openapp.jdmobile://virtual?params=' + JSON.stringify({
+    category: 'jump',
+    des: 'productDetail',
+    skuId: String(sku),
+    source_type: 'tongtianta',
+    pdExtFlagSpu: { channelParam: { channelId: '1000002033' } },
+    yrqNew: '1',
+    isFromOpenApp: true,
+    firstEnterDetail: '0',
+    eventId: 'Babel_H5FirstClick',
+  });
+}
+
+// HTML 属性里要转义引号（scheme 本身含大量 "）
+function escAttr(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }
 // 二维码页：点开才加载二维码，不占消息体积
 function qrPageUrl(p) {
@@ -781,7 +791,7 @@ function productsHtml(items, newSkus) {
     if (p.stock) bits.push('库存' + p.stock);
     if (p.limit) bits.push('限购' + p.limit);
     const tools = (linkSet && linkSet.has(p.sku))
-      ? ' · <a href="' + qrPageUrl(p) + '">二维码</a> · <a href="' + buildDeepLink(p.sku) + '">链接</a>'
+      ? ' · <a href="' + escAttr(qrPageUrl(p)) + '">二维码</a> · <a href="' + escAttr(buildDeepLink(p.sku)) + '">链接</a>'
       : '';
     return (i + 1) + '. <a href="https://item.m.jd.com/product/' + p.sku + '.html">' + name + '</a><br>&nbsp;&nbsp;' + bits.join(' ｜ ') + tools;
   }).join('<br>');
@@ -793,7 +803,7 @@ function priceChangeHtml(list) {
   return list.map(c => {
     const og = c.orig ? `（日常价 ￥${c.orig}）` : '';
     const kindTag = c.kind === 'stage' ? '（时段价）' : '';
-    const tools = ` · <a href="${qrPageUrl(c)}">二维码</a> · <a href="${buildDeepLink(c.sku)}">链接</a>`;
+    const tools = ` · <a href="${escAttr(qrPageUrl(c))}">二维码</a> · <a href="${escAttr(buildDeepLink(c.sku))}">链接</a>`;
     return `· <a href="https://item.m.jd.com/product/${c.sku}.html">${c.name || '（未命名）'}</a>：￥${c.from}${og} → <b>￥${c.to}</b>${og}${kindTag}${tools}`;
   }).join('<br>');
 }
