@@ -1,5 +1,5 @@
 {
-  "time": "2026-12-04T12:00:19.990Z",
+  "time": "2026-12-04T12:05:02.707Z",
   "activityName": "上新活动",
   "stage": {
     "id": "358613382",
@@ -26,7 +26,7 @@
       }
     ]
   },
-  "total": 84,
+  "total": 86,
   "mainCount": 11,
   "stageCount": 9,
   "flashCount": 11,
@@ -44,9 +44,11 @@
       "shop": "润本京东自营旗舰店",
       "isNew": false,
       "pic": "jfs/t1/596792/27/6587/2860/6b1251c0F35d31524/00ae0c80c804ace2.jpg",
-      "streak": 2,
+      "streak": 7,
       "firstSeen": "2026-12-04T12:00:19.990Z",
-      "restock": true
+      "flashPrice": "1.9",
+      "stagePrice": "",
+      "stageRounds": 0
     },
     "10227679149743": {
       "sku": "10227679149743",
@@ -56,7 +58,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -68,7 +70,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
@@ -80,7 +82,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
@@ -92,7 +94,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -104,7 +106,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
@@ -116,7 +118,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -128,7 +130,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -140,19 +142,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
-      "firstSeen": "2026-12-04T11:41:37.675Z",
-      "pending": false
-    },
-    "10101811435868": {
-      "sku": "10101811435868",
-      "source": "hotzone",
-      "name": "",
-      "price": "",
-      "shop": "",
-      "isNew": false,
-      "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -164,7 +154,19 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
+      "firstSeen": "2026-12-04T11:41:37.675Z",
+      "pending": false
+    },
+    "10101811435868": {
+      "sku": "10101811435868",
+      "source": "hotzone",
+      "name": "",
+      "price": "",
+      "shop": "",
+      "isNew": false,
+      "pic": "",
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -176,7 +178,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
@@ -188,7 +190,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -200,20 +202,8 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
-      "pending": false
-    },
-    "100201858079": {
-      "sku": "100201858079",
-      "source": "hotzone",
-      "name": "",
-      "price": "",
-      "shop": "",
-      "isNew": false,
-      "pic": "",
-      "streak": 11,
-      "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
     "100088640019": {
@@ -224,7 +214,19 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
+      "firstSeen": "2026-12-04T11:41:37.675Z",
+      "pending": false
+    },
+    "100201858079": {
+      "sku": "100201858079",
+      "source": "hotzone",
+      "name": "",
+      "price": "",
+      "shop": "",
+      "isNew": false,
+      "pic": "",
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -236,7 +238,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
@@ -248,7 +250,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -260,20 +262,8 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
-      "pending": false
-    },
-    "100291402029": {
-      "sku": "100291402029",
-      "source": "hotzone",
-      "name": "",
-      "price": "",
-      "shop": "",
-      "isNew": false,
-      "pic": "",
-      "streak": 29,
-      "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
     "100335886514": {
@@ -284,7 +274,19 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
+      "firstSeen": "2026-12-04T11:13:49.574Z",
+      "pending": false
+    },
+    "100291402029": {
+      "sku": "100291402029",
+      "source": "hotzone",
+      "name": "",
+      "price": "",
+      "shop": "",
+      "isNew": false,
+      "pic": "",
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -296,7 +298,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -308,7 +310,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -320,20 +322,8 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
-      "pending": false
-    },
-    "10226945294112": {
-      "sku": "10226945294112",
-      "source": "hotzone",
-      "name": "",
-      "price": "",
-      "shop": "",
-      "isNew": false,
-      "pic": "",
-      "streak": 24,
-      "firstSeen": "2026-12-04T11:18:44.988Z",
       "pending": false
     },
     "100388478872": {
@@ -344,8 +334,20 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
+      "pending": false
+    },
+    "10226945294112": {
+      "sku": "10226945294112",
+      "source": "hotzone",
+      "name": "",
+      "price": "",
+      "shop": "",
+      "isNew": false,
+      "pic": "",
+      "streak": 29,
+      "firstSeen": "2026-12-04T11:18:44.988Z",
       "pending": false
     },
     "10232936836911": {
@@ -356,7 +358,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
@@ -368,7 +370,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -380,7 +382,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -392,7 +394,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -404,7 +406,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 3,
+      "streak": 8,
       "firstSeen": "2026-12-04T11:58:01.272Z",
       "pending": false
     },
@@ -416,7 +418,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -428,7 +430,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -440,7 +442,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -452,7 +454,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -464,7 +466,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -476,9 +478,9 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 1,
+      "streak": 6,
       "firstSeen": "2026-12-04T12:00:19.990Z",
-      "pending": true
+      "pending": false
     },
     "100127087887": {
       "sku": "100127087887",
@@ -488,7 +490,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -500,7 +502,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -512,7 +514,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -524,8 +526,20 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
+      "pending": false
+    },
+    "10238234924295": {
+      "sku": "10238234924295",
+      "source": "hotzone",
+      "name": "",
+      "price": "",
+      "shop": "",
+      "isNew": false,
+      "pic": "",
+      "streak": 21,
+      "firstSeen": "2026-12-04T11:37:05.024Z",
       "pending": false
     },
     "100048883077": {
@@ -536,7 +550,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -548,20 +562,8 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
-      "firstSeen": "2026-12-04T11:41:37.675Z",
-      "pending": false
-    },
-    "10238234924295": {
-      "sku": "10238234924295",
-      "source": "hotzone",
-      "name": "",
-      "price": "",
-      "shop": "",
-      "isNew": false,
-      "pic": "",
       "streak": 16,
-      "firstSeen": "2026-12-04T11:37:05.024Z",
+      "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
     "100333710720": {
@@ -572,7 +574,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
@@ -584,7 +586,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -596,7 +598,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -608,7 +610,19 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
+      "firstSeen": "2026-12-04T11:13:49.574Z",
+      "pending": false
+    },
+    "100331681632": {
+      "sku": "100331681632",
+      "source": "hotzone",
+      "name": "",
+      "price": "",
+      "shop": "",
+      "isNew": false,
+      "pic": "",
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -620,7 +634,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -632,20 +646,8 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
-      "pending": false
-    },
-    "100331681632": {
-      "sku": "100331681632",
-      "source": "hotzone",
-      "name": "",
-      "price": "",
-      "shop": "",
-      "isNew": false,
-      "pic": "",
-      "streak": 29,
-      "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
     "100349933830": {
@@ -656,20 +658,8 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
-      "pending": false
-    },
-    "10108423111874": {
-      "sku": "10108423111874",
-      "source": "hotzone",
-      "name": "",
-      "price": "",
-      "shop": "",
-      "isNew": false,
-      "pic": "",
-      "streak": 23,
-      "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
     "100049239409": {
@@ -680,8 +670,20 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
+      "pending": false
+    },
+    "10108423111874": {
+      "sku": "10108423111874",
+      "source": "hotzone",
+      "name": "",
+      "price": "",
+      "shop": "",
+      "isNew": false,
+      "pic": "",
+      "streak": 28,
+      "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
     "10103313828010": {
@@ -692,7 +694,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -704,7 +706,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -716,7 +718,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
@@ -728,7 +730,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
@@ -740,7 +742,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
@@ -752,20 +754,20 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 23,
+      "streak": 28,
       "firstSeen": "2026-12-04T11:19:47.196Z",
       "pending": false
     },
-    "100120659796": {
-      "sku": "100120659796",
+    "10237247232806": {
+      "sku": "10237247232806",
       "source": "hotzone",
       "name": "",
       "price": "",
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
-      "firstSeen": "2026-12-04T11:13:49.574Z",
+      "streak": 5,
+      "firstSeen": "2026-12-04T12:00:56.014Z",
       "pending": false
     },
     "10237891270178": {
@@ -776,7 +778,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 29,
+      "streak": 34,
       "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
@@ -788,8 +790,20 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
+      "pending": false
+    },
+    "100120659796": {
+      "sku": "100120659796",
+      "source": "hotzone",
+      "name": "",
+      "price": "",
+      "shop": "",
+      "isNew": false,
+      "pic": "",
+      "streak": 34,
+      "firstSeen": "2026-12-04T11:13:49.574Z",
       "pending": false
     },
     "100021947326": {
@@ -800,33 +814,21 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
-    "10229495715335": {
-      "sku": "10229495715335",
+    "10097690450020": {
+      "sku": "10097690450020",
       "source": "hotzone",
       "name": "",
       "price": "",
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
-    },
-    "100306156688": {
-      "sku": "100306156688",
-      "source": "hotzone",
-      "name": "",
-      "price": "",
-      "shop": "",
-      "isNew": false,
-      "pic": "",
-      "streak": 1,
-      "firstSeen": "2026-12-04T12:00:19.990Z",
-      "pending": true
     },
     "100022646694": {
       "sku": "100022646694",
@@ -836,7 +838,7 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 21,
+      "streak": 26,
       "firstSeen": "2026-12-04T11:26:41.469Z",
       "pending": false
     },
@@ -848,70 +850,45 @@
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 5,
+      "streak": 10,
       "firstSeen": "2026-12-04T11:55:49.236Z",
       "pending": false
     },
-    "10097690450020": {
-      "sku": "10097690450020",
+    "10229495715335": {
+      "sku": "10229495715335",
       "source": "hotzone",
       "name": "",
       "price": "",
       "shop": "",
       "isNew": false,
       "pic": "",
-      "streak": 11,
+      "streak": 16,
       "firstSeen": "2026-12-04T11:41:37.675Z",
       "pending": false
     },
-    "100016765861": {
-      "sku": "100016765861",
-      "source": "flash",
-      "name": "润本羽绒服清洁湿巾免洗去污清洗剂衣物清洁湿纸巾干洗去污渍专用10片",
-      "price": "1.9",
-      "orig": "15.9",
-      "promoStatus": "E2",
-      "promoBegin": "2026-12-04 20:00:00",
-      "promoEnd": "2026-12-05 09:59:59",
-      "deleted": false,
-      "shop": "润本京东自营旗舰店",
+    "100021056356": {
+      "sku": "100021056356",
+      "source": "hotzone",
+      "name": "",
+      "price": "",
+      "shop": "",
       "isNew": false,
-      "pic": "jfs/t1/595978/4/7184/8372/6b12550eF3b37ca1c/00ae0c80c8e905b5.jpg",
-      "streak": 2,
-      "firstSeen": "2026-12-04T12:00:19.990Z",
-      "restock": true
-    },
-    "100416767076": {
-      "sku": "100416767076",
-      "source": "flash",
-      "name": "sister care无菌婴儿退热贴发烧退烧贴幼儿童冰凉贴感冒物理降温流感防护10贴",
-      "price": "10",
-      "orig": "22.8",
-      "promoStatus": "E2",
-      "promoBegin": "2026-12-04 20:00:00",
-      "promoEnd": "2026-12-05 09:59:59",
-      "deleted": false,
-      "shop": "sister care京东自营旗舰店",
-      "isNew": false,
-      "pic": "jfs/t1/595334/31/11212/18307/6b127a6fFd1e8b2c2/02760c80c87bef97.png",
+      "pic": "",
       "streak": 1,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
+      "firstSeen": "2026-12-04T12:05:02.707Z",
+      "pending": true
     },
-    "100162318078": {
-      "sku": "100162318078",
-      "source": "flash",
-      "name": "华夏叮叮特润香氛护手霜保湿滋润补水润手润肤不油腻250g",
-      "price": "24.9",
-      "orig": "49.9",
-      "promoStatus": "E2",
-      "promoBegin": "2026-12-04 20:00:00",
-      "promoEnd": "2026-12-05 09:59:59",
-      "deleted": false,
-      "shop": "华夏叮叮京东自营旗舰店",
+    "100406224576": {
+      "sku": "100406224576",
+      "source": "hotzone",
+      "name": "",
+      "price": "",
+      "shop": "",
       "isNew": false,
-      "pic": "jfs/t1/600194/5/833/42275/6b127a0aF09b416e0/02760c80c8e4d2db.png",
+      "pic": "",
       "streak": 1,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
+      "firstSeen": "2026-12-04T12:05:02.707Z",
+      "pending": true
     },
     "100434479202": {
       "sku": "100434479202",
@@ -926,8 +903,68 @@
       "shop": "sister care京东自营旗舰店",
       "isNew": false,
       "pic": "jfs/t1/598624/29/2487/12161/6b1279feF1cd910c1/02760c80c83dcbbd.png",
-      "streak": 1,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
+      "streak": 6,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "flashPrice": "4.9",
+      "stagePrice": "",
+      "stageRounds": 0
+    },
+    "100016765861": {
+      "sku": "100016765861",
+      "source": "flash",
+      "name": "润本羽绒服清洁湿巾免洗去污清洗剂衣物清洁湿纸巾干洗去污渍专用10片",
+      "price": "1.9",
+      "orig": "15.9",
+      "promoStatus": "E2",
+      "promoBegin": "2026-12-04 20:00:00",
+      "promoEnd": "2026-12-05 09:59:59",
+      "deleted": false,
+      "shop": "润本京东自营旗舰店",
+      "isNew": false,
+      "pic": "jfs/t1/595978/4/7184/8372/6b12550eF3b37ca1c/00ae0c80c8e905b5.jpg",
+      "streak": 7,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "flashPrice": "1.9",
+      "stagePrice": "",
+      "stageRounds": 0
+    },
+    "100162318078": {
+      "sku": "100162318078",
+      "source": "flash",
+      "name": "华夏叮叮特润香氛护手霜保湿滋润补水润手润肤不油腻250g",
+      "price": "24.9",
+      "orig": "49.9",
+      "promoStatus": "E2",
+      "promoBegin": "2026-12-04 20:00:00",
+      "promoEnd": "2026-12-05 09:59:59",
+      "deleted": false,
+      "shop": "华夏叮叮京东自营旗舰店",
+      "isNew": false,
+      "pic": "jfs/t1/600194/5/833/42275/6b127a0aF09b416e0/02760c80c8e4d2db.png",
+      "streak": 6,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "flashPrice": "24.9",
+      "stagePrice": "",
+      "stageRounds": 0
+    },
+    "100416767076": {
+      "sku": "100416767076",
+      "source": "flash",
+      "name": "sister care无菌婴儿退热贴发烧退烧贴幼儿童冰凉贴感冒物理降温流感防护10贴",
+      "price": "10",
+      "orig": "22.8",
+      "promoStatus": "E2",
+      "promoBegin": "2026-12-04 20:00:00",
+      "promoEnd": "2026-12-05 09:59:59",
+      "deleted": false,
+      "shop": "sister care京东自营旗舰店",
+      "isNew": false,
+      "pic": "jfs/t1/595334/31/11212/18307/6b127a6fFd1e8b2c2/02760c80c87bef97.png",
+      "streak": 6,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "flashPrice": "10",
+      "stagePrice": "",
+      "stageRounds": 0
     },
     "100017831683": {
       "sku": "100017831683",
@@ -942,9 +979,11 @@
       "shop": "润本京东自营旗舰店",
       "isNew": false,
       "pic": "jfs/t1/596836/8/6688/3223/6b12550bFb7b3cb81/00ae0c80c803206e.jpg",
-      "streak": 2,
+      "streak": 7,
       "firstSeen": "2026-12-04T12:00:19.990Z",
-      "restock": true
+      "flashPrice": "1.9",
+      "stagePrice": "",
+      "stageRounds": 0
     },
     "100322570621": {
       "sku": "100322570621",
@@ -959,8 +998,11 @@
       "shop": "比诗（DoryThos）京东自营旗舰店",
       "isNew": false,
       "pic": "jfs/t1/594570/5/10236/40256/6b125ce1F94cf37f7/00ae0c80c8439218.png",
-      "streak": 1,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
+      "streak": 6,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "flashPrice": "9.9",
+      "stagePrice": "",
+      "stageRounds": 0
     },
     "100348751611": {
       "sku": "100348751611",
@@ -975,8 +1017,11 @@
       "shop": "华夏叮叮京东自营旗舰店",
       "isNew": false,
       "pic": "jfs/t1/599125/22/2388/10094/6b127c80Fcedf9170/02760c80c80d357c.png",
-      "streak": 1,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
+      "streak": 6,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "flashPrice": "24.9",
+      "stagePrice": "",
+      "stageRounds": 0
     },
     "100436788686": {
       "sku": "100436788686",
@@ -991,8 +1036,11 @@
       "shop": "sister care京东自营旗舰店",
       "isNew": false,
       "pic": "jfs/t1/598244/12/3497/3773/6b127969F899b7b01/02760c80c898c90d.png",
-      "streak": 1,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
+      "streak": 6,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "flashPrice": "14.2",
+      "stagePrice": "",
+      "stageRounds": 0
     },
     "100151729212": {
       "sku": "100151729212",
@@ -1007,8 +1055,11 @@
       "shop": "华夏叮叮京东自营旗舰店",
       "isNew": false,
       "pic": "jfs/t1/594628/7/11253/45828/6b127b21F9d880bfe/02760c80c8eaccf6.png",
-      "streak": 1,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
+      "streak": 6,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "flashPrice": "19.9",
+      "stagePrice": "",
+      "stageRounds": 0
     },
     "100010122479": {
       "sku": "100010122479",
@@ -1023,48 +1074,11 @@
       "shop": "润本京东自营旗舰店",
       "isNew": false,
       "pic": "jfs/t1/593180/2/10271/5024/6b125515F413f1dd4/00ae0c80c8de2bc3.jpg",
-      "streak": 2,
+      "streak": 7,
       "firstSeen": "2026-12-04T12:00:19.990Z",
-      "restock": true
-    },
-    "100081535219": {
-      "sku": "100081535219",
-      "source": "stage",
-      "stageId": "358613382",
-      "name": "羽绒服湿巾1包",
-      "price": "10.9",
-      "stock": "1000",
-      "limit": "3",
-      "shop": "",
-      "pic": "jfs/t1/594360/12/10378/8372/6b1254e1F4d6ac83e/00ae0c80c857bd18.jpg",
-      "streak": 2,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
-    },
-    "100315611294": {
-      "sku": "100315611294",
-      "source": "stage",
-      "stageId": "358613382",
-      "name": "SC无菌退热贴10贴",
-      "price": "20.8",
-      "stock": "200",
-      "limit": "20",
-      "shop": "",
-      "pic": "jfs/t1/593298/19/9315/53348/6b127a46F66a4d0df/00ae0c80c8eb263a.png",
-      "streak": 1,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
-    },
-    "100026499586": {
-      "sku": "100026499586",
-      "source": "stage",
-      "stageId": "358613382",
-      "name": "儿童内衣洗10ml",
-      "price": "9.8",
-      "stock": "1000",
-      "limit": "3",
-      "shop": "",
-      "pic": "jfs/t1/595439/27/7249/2860/6b1251abF9be0619e/00ae0c80c80a61e4.jpg",
-      "streak": 2,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
+      "flashPrice": "1.9",
+      "stagePrice": "",
+      "stageRounds": 0
     },
     "100040835836": {
       "sku": "100040835836",
@@ -1076,8 +1090,59 @@
       "limit": "20",
       "shop": "",
       "pic": "jfs/t1/600147/40/949/36492/6b1279d4F70487728/00ae0c80c8a99fdc.png",
-      "streak": 1,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
+      "streak": 6,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "stagePrice": "9.8",
+      "flashPrice": "",
+      "stageRounds": 0
+    },
+    "100081535219": {
+      "sku": "100081535219",
+      "source": "stage",
+      "stageId": "358613382",
+      "name": "羽绒服湿巾1包",
+      "price": "10.9",
+      "stock": "1000",
+      "limit": "3",
+      "shop": "",
+      "pic": "jfs/t1/594360/12/10378/8372/6b1254e1F4d6ac83e/00ae0c80c857bd18.jpg",
+      "streak": 7,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "stagePrice": "10.9",
+      "flashPrice": "",
+      "stageRounds": 0
+    },
+    "100026499586": {
+      "sku": "100026499586",
+      "source": "stage",
+      "stageId": "358613382",
+      "name": "儿童内衣洗10ml",
+      "price": "9.8",
+      "stock": "1000",
+      "limit": "3",
+      "shop": "",
+      "pic": "jfs/t1/595439/27/7249/2860/6b1251abF9be0619e/00ae0c80c80a61e4.jpg",
+      "streak": 7,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "stagePrice": "9.8",
+      "flashPrice": "",
+      "stageRounds": 0
+    },
+    "100315611294": {
+      "sku": "100315611294",
+      "source": "stage",
+      "stageId": "358613382",
+      "name": "SC无菌退热贴10贴",
+      "price": "20.8",
+      "stock": "200",
+      "limit": "20",
+      "shop": "",
+      "pic": "jfs/t1/593298/19/9315/53348/6b127a46F66a4d0df/00ae0c80c8eb263a.png",
+      "streak": 6,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "stagePrice": "20.8",
+      "flashPrice": "",
+      "stageRounds": 0
     },
     "100051085574": {
       "sku": "100051085574",
@@ -1089,8 +1154,11 @@
       "limit": "3",
       "shop": "",
       "pic": "jfs/t1/598712/7/2358/3223/6b1254dcFfb942ed6/00ae0c80c8d93878.jpg",
-      "streak": 2,
-      "firstSeen": "2026-12-04T12:00:19.990Z"
+      "streak": 7,
+      "firstSeen": "2026-12-04T12:00:19.990Z",
+      "stagePrice": "9.9",
+      "flashPrice": "",
+      "stageRounds": 0
     }
   },
   "reminders": {
@@ -1142,7 +1210,7 @@
       "price": "1.9",
       "orig": "9.8",
       "name": "润本儿童内衣洗衣液10ml内衣裤专用清洗液家用祛渍抑菌低泡易漂洗",
-      "at": 1796385619994
+      "at": 1796385902713
     },
     "2154187": {
       "price": "16.9",
@@ -1162,95 +1230,95 @@
       "name": "泸州独行侠100ml",
       "at": 1796212748907
     },
+    "100434479202": {
+      "price": "4.9",
+      "orig": "9.8",
+      "name": "sister care婴儿生理盐水小支幼儿童鼻腔喷雾洗鼻器敷脸清洗液滴剂5mL10支",
+      "at": 1796385902713
+    },
     "100016765861": {
       "price": "1.9",
       "orig": "15.9",
       "name": "润本羽绒服清洁湿巾免洗去污清洗剂衣物清洁湿纸巾干洗去污渍专用10片",
-      "at": 1796385619994
-    },
-    "100416767076": {
-      "price": "10",
-      "orig": "22.8",
-      "name": "sister care无菌婴儿退热贴发烧退烧贴幼儿童冰凉贴感冒物理降温流感防护10贴",
-      "at": 1796385619994
+      "at": 1796385902713
     },
     "100162318078": {
       "price": "24.9",
       "orig": "49.9",
       "name": "华夏叮叮特润香氛护手霜保湿滋润补水润手润肤不油腻250g",
-      "at": 1796385619994
+      "at": 1796385902713
     },
-    "100434479202": {
-      "price": "4.9",
-      "orig": "9.8",
-      "name": "sister care婴儿生理盐水小支幼儿童鼻腔喷雾洗鼻器敷脸清洗液滴剂5mL10支",
-      "at": 1796385619994
+    "100416767076": {
+      "price": "10",
+      "orig": "22.8",
+      "name": "sister care无菌婴儿退热贴发烧退烧贴幼儿童冰凉贴感冒物理降温流感防护10贴",
+      "at": 1796385902713
     },
     "100017831683": {
       "price": "1.9",
       "orig": "18.9",
       "name": "润本[100%新疆棉不含重金属]婴儿手口湿巾便携小包湿纸巾10片1包",
-      "at": 1796385619994
+      "at": 1796385902713
     },
     "100322570621": {
       "price": "9.9",
       "orig": "19.9",
       "name": "比诗（DoryThos）未来润唇膏 凡士林滋润保湿防干裂淡唇纹去死皮青少年唇膏无香10g",
-      "at": 1796385619994
+      "at": 1796385902713
     },
     "100348751611": {
       "price": "24.9",
       "orig": "49.9",
       "name": "华夏叮叮特润精粹香氛身体乳250g 防干燥干裂滋润保湿全身留香润肤乳液",
-      "at": 1796385619994
+      "at": 1796385902713
     },
     "100436788686": {
       "price": "14.2",
       "orig": "28.8",
       "name": "sister care会阴冲洗器大容量女性私处清洗产妇术后外阴肛门抗菌洗护瓶1000mL",
-      "at": 1796385619994
+      "at": 1796385902713
     },
     "100151729212": {
       "price": "19.9",
       "orig": "39.9",
       "name": "华夏叮叮皴裂露脚后跟防干裂开裂治脚裂脱皮湿滋润补水",
-      "at": 1796385619994
+      "at": 1796385902713
     },
     "100010122479": {
       "price": "1.9",
       "orig": "12.9",
       "name": "润本婴儿手口湿巾宝宝儿童湿纸巾小包便携家庭囤货桃子精华10抽*1包",
-      "at": 1796385619994
-    },
-    "100081535219": {
-      "price": "10.9",
-      "orig": "",
-      "name": "羽绒服湿巾1包",
-      "at": 1796385619994
-    },
-    "100315611294": {
-      "price": "20.8",
-      "orig": "",
-      "name": "SC无菌退热贴10贴",
-      "at": 1796385619994
-    },
-    "100026499586": {
-      "price": "9.8",
-      "orig": "",
-      "name": "儿童内衣洗10ml",
-      "at": 1796385619994
+      "at": 1796385902713
     },
     "100040835836": {
       "price": "9.8",
       "orig": "",
       "name": "SC婴儿海盐水滴剂",
-      "at": 1796385619994
+      "at": 1796385902713
+    },
+    "100081535219": {
+      "price": "10.9",
+      "orig": "",
+      "name": "羽绒服湿巾1包",
+      "at": 1796385902713
+    },
+    "100026499586": {
+      "price": "9.8",
+      "orig": "",
+      "name": "儿童内衣洗10ml",
+      "at": 1796385902713
+    },
+    "100315611294": {
+      "price": "20.8",
+      "orig": "",
+      "name": "SC无菌退热贴10贴",
+      "at": 1796385902713
     },
     "100051085574": {
       "price": "9.9",
       "orig": "",
       "name": "100%棉湿巾1包",
-      "at": 1796385619994
+      "at": 1796385902713
     },
     "100315146216": {
       "price": "1",
