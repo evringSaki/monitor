@@ -698,7 +698,7 @@ async function pushWithRetry(label, body, name) {
 
 async function pushPlusSend(title, content) {
   if (!PUSHPLUS_TOKEN) { log('未配置 PUSHPLUS_TOKEN，跳过微信推送'); return false; }
-  const body = JSON.stringify({ token: PUSHPLUS_TOKEN, title: String(PAGE_TAG + title).slice(0, 90), content: String(content), template: 'html' });
+  const body = JSON.stringify({ token: PUSHPLUS_TOKEN, title: String(PAGE_TAG + title).slice(0, 18), content: String(content), template: 'html' });
   return pushWithRetry('PushPlus(微信)', body);
 }
 
@@ -709,7 +709,7 @@ const PUSHPLUS_QQ_TOKEN = process.env.PUSHPLUS_QQ_TOKEN || '';
 async function pushPlusQQSend(title, content) {
   const tk = PUSHPLUS_QQ_TOKEN || PUSHPLUS_TOKEN;
   if (!tk) { log('未配置 PUSHPLUS token，跳过 QQ 机器人推送'); return false; }
-  const body = JSON.stringify({ token: tk, title: String(PAGE_TAG + title).slice(0, 90), content: String(content), template: 'html', channel: 'qq' });
+  const body = JSON.stringify({ token: tk, title: String(PAGE_TAG + title).slice(0, 18), content: String(content), template: 'html', channel: 'qq' });
   return pushWithRetry('PushPlus(QQ机器人)', body);
 }
 
@@ -718,7 +718,7 @@ const PUSHPLUS_APP_TOKEN = process.env.PUSHPLUS_APP_TOKEN || '';
 async function pushPlusAppSend(title, content) {
   const tk = PUSHPLUS_APP_TOKEN || PUSHPLUS_TOKEN;
   if (!tk) { log('未配置 PUSHPLUS_APP_TOKEN，跳过 App 推送'); return false; }
-  const body = JSON.stringify({ token: tk, title: String(PAGE_TAG + title).slice(0, 90), content: String(content), template: 'html', channel: 'app' });
+  const body = JSON.stringify({ token: tk, title: String(PAGE_TAG + title).slice(0, 18), content: String(content), template: 'html', channel: 'app' });
   return pushWithRetry('PushPlus(App)', body);
 }
 
@@ -975,7 +975,7 @@ async function main() {
     const label = stageLabel({ time: nextStage.time }) || '下一场';
     const schedule = allStages.map(x => String(x.time || '').slice(11, 16)).filter(Boolean).join(' → ');
     log(`【倒计时】${label} 开抢还有约 ${mins} 分钟（${nextStage.time}）`);
-    await pushPlusAll(`【上新监控】${label} 开抢倒计时 ${mins} 分钟`,
+    await pushPlusAll(`倒计时${mins}分`,
       `距 <b>${label}</b> 开抢还有约 <b>${mins} 分钟</b>，请提前打开官方 App 准备<br>今日场次: ${schedule}<br>时间: ${ts()}`);
   }
 
@@ -995,15 +995,18 @@ async function main() {
     const listAll = dedupePush(stageAll.length ? stageAll : ev.addedMain);
     const totalN = listAll.length;
     const restockN = listAll.filter(p => p.restock).length;
+    // 微信通知栏只显示很短的一段，标题必须短（长标题会被截断成"有一条…新消息"）
     const head = isStageStart
-      ? `【上新监控】新场次开始：${label || '新时段'}！本场 ${totalN} 个商品${confirmed ? `（新上 ${confirmed} 个）` : ''}`
-      : `【上新监控】检测到上新 ${totalN} 个商品${restockN ? `（其中重新上架 ${restockN} 个）` : ''}！`;
+      ? `新场次 ${totalN}件`
+      : `上新 ${totalN}件${restockN ? ` 回归${restockN}` : ''}`;
     log((isStageStart ? '【新场次】' : '【上新】') + `${totalN} 个商品：\n` + listAll.map(p => '  + ' + fmtProduct(p)).join('\n'));
     // 微信（PushPlus）通道：完整版——名称可点链接 + 价格/库存/限购
     // 推送清单里每个商品都附「二维码 · 链接」（点开二维码页，不占消息体积）
     const newSkuSet = new Set(listAll.map(x => x.sku));
     // 深链较长：30 条约 14.6k 字符，叠加变价段仍在 PushPlus 2 万字上限内
-    let wxBody = productsHtml(listAll.slice(0, 30), newSkuSet) + (totalN > 30 ? `<br>...等共 ${totalN} 个` : '');
+    // 标题放不下详情，正文补一行说明
+    const sub = isStageStart ? `${label || '新时段'} 开始，本场 ${totalN} 个商品${confirmed ? `（新上 ${confirmed}）` : ''}<br>` : '';
+    let wxBody = sub + productsHtml(listAll.slice(0, 30), newSkuSet) + (totalN > 30 ? `<br>...等共 ${totalN} 个` : '');
     // 同一轮还有变价：追加"变动"段（旧逻辑用 else-if，上新出现时变价被吞且快照已更新，永远丢失）
     if (hasPrice) {
       wxBody += `<br>——<br>💰 <b>变价 ${ev.priceChanged.length} 个</b><br>` +
@@ -1017,11 +1020,13 @@ async function main() {
   // ===== 1 元商品单独提醒 =====
   // 大清单里最多展示 50 条，低价商品容易被淹掉；这里把本轮新上/重新上架的 1 元档商品单独推一条
   // （新场次时清单本身已按价格排序、1 元商品都在最前面，故不重复推）
+  // PushPlus 对同一 token 连续推送有频率限制（code 999 推送频率过快），多条之间留间隔
+  await sleep(2000);
   const CHEAP_MAX = Number(process.env.CHEAP_MAX || 2);
   const cheapList = dedupePush(ev.addedMain.filter(p => p.price && parseFloat(p.price) <= CHEAP_MAX));
   if (cheapList.length && !ev.stageChanged) {
     const cheapSkuSet = new Set(cheapList.map(p => p.sku));
-    const head = `【1元秒杀】检测到 ${cheapList.length} 个 1 元商品${cheapList.some(p => p.restock) ? '（含重新上架）' : ''}！`;
+    const head = `1元秒杀 ${cheapList.length}件`;
     log(head + '\n' + cheapList.map(p => '  ' + fmtProduct(p)).join('\n'));
     await pushPlusAll(head,
       productsHtml(cheapList.slice(0, 30), cheapSkuSet) +
@@ -1031,8 +1036,9 @@ async function main() {
 
   // 变价推送：独立于上新/场次切换判断（不再被 else-if 吞掉）
   if (hasPrice && !hasNew && !ev.stageChanged) {
+    await sleep(2000);
     log(`【价格变动】${ev.priceChanged.length} 个`);
-    await pushPlusAll(`【上新监控】${ev.priceChanged.length} 个商品价格变动`,
+    await pushPlusAll(`变价 ${ev.priceChanged.length}件`,
       `当前商品数：${snap.total}（上轮 ${prev.total || '?'}）<br>` +
       priceChangeHtml(ev.priceChanged.slice(0, 10)) +
       (ev.priceChanged.length > 10 ? `<br>...等共 ${ev.priceChanged.length} 个` : '') + '<br>时间: ' + ts());
