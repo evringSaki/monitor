@@ -1,0 +1,8 @@
+node_modules/
+*.log
+.DS_Store
+
+# 运行时诊断产物：只写不读，不进仓库（Pages 会把仓库整份公开，40MB 日志没必要上传）
+data/debug.html
+data/b-today-*.html
+data/b-today-*.json
