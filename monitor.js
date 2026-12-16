@@ -818,6 +818,29 @@ const UA_POOL = [
   'Mozilla/5.0 (Linux; Android 13; V2309A) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Mobile Safari/537.36',
 ];
 
+// ===== 异常告警（PushPlus）：同类问题 30 分钟内只通知一次，避免刷屏 =====
+const ALERT_COOLDOWN_MS = 30 * 60 * 1000;
+async function alertAdmin(kind, title, detail) {
+  try {
+    let state = {};
+    try { state = (JSON.parse(fs.readFileSync(STATE_PATH, 'utf8')).alertState) || {}; } catch (e) {}
+    const now = Date.now();
+    if (state[kind] && now - state[kind] < ALERT_COOLDOWN_MS) {
+      log(`告警[${kind}] 30 分钟内已通知过，跳过`);
+      return false;
+    }
+    const ok = await pushPlusAll(title, String(detail || '') + '<br>时间: ' + ts());
+    // 记录到快照（工作流会一并提交），实现跨轮/跨次运行的冷却
+    try {
+      const po = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
+      po.alertState = Object.assign({}, po.alertState || {}, { [kind]: now });
+      fs.writeFileSync(STATE_PATH, JSON.stringify(po, null, 2));
+    } catch (e) {}
+    log(`告警已通过 PushPlus 发送[${kind}]：${ok ? '成功' : '失败'}`);
+    return ok;
+  } catch (e) { log('告警发送异常: ' + e.message); return false; }
+}
+
 async function main() {
   ensureDir(STATE_PATH);
   // Qmsg 通道已停用，这里不再提示
@@ -850,12 +873,20 @@ async function main() {
       await sleep(wait);
     }
   }
-  if (!html) { log('全部重试均失败（验证页/网络），本次跳过'); process.exit(0); }
+  if (!html) {
+    log('全部重试均失败（验证页/网络），本次跳过');
+    await alertAdmin('fetch_fail', '抓取失败', '连续 5 次重试均未拿到正常页面（验证页/网络），本轮已跳过。');
+    process.exit(0);
+  }
 
   // 3) 解析
   let snap;
   try { snap = buildSnapshot(html); }
-  catch (e) { log('解析失败：' + e.message + '（页面结构可能已变）'); process.exit(2); }
+  catch (e) {
+    log('解析失败：' + e.message + '（页面结构可能已变）');
+    await alertAdmin('parse_fail', '解析失败', '活动页解析出错，页面结构可能已更新：<br>' + e.message);
+    process.exit(2);
+  }
   CURRENT_STAGE_ID = (snap.stage && snap.stage.id) || '';
 
   log(`抓取成功：${snap.total} 个 SKU（时段商品 ${snap.stageCount || 0} 个 / 楼层商品 ${snap.mainCount} 个）`);
@@ -867,6 +898,7 @@ async function main() {
   // 防御：若解析出 0 商品，可能页面是验证页/空壳（关键词没匹配上但实际有问题），跳过不破坏快照
   if (snap.total === 0) {
     log('警告：解析出 0 个商品，疑似异常页面，跳过本次（不更新快照）');
+    await alertAdmin('zero_products', '解析0商品', '本轮解析出 0 个商品，疑似异常页面，已跳过（未更新快照）。');
     process.exit(0);
   }
 
@@ -881,6 +913,7 @@ async function main() {
     } catch (e) {}
     if (prevStageCount > 0) {
       log(`警告：本轮缺少时段模块（场次未解析、时段商品 0 个），疑似风控降级页，沿用上一轮快照，跳过本次`);
+      await alertAdmin('degraded', '疑似降级页', `本轮缺少时段模块（场次未解析、时段商品 0 个），疑似风控降级页，已沿用上一轮快照跳过。上一轮时段商品 ${prevStageCount} 个。`);
       process.exit(0);
     }
   }
@@ -901,6 +934,7 @@ async function main() {
   // 否则下一轮 prev.stage.id 为空，会漏掉「新场次开始」的推送（商品又被 notified 去重，等于整场没提示）
   if ((!snap.stage || !snap.stage.id) && prev.stage && prev.stage.id) {
     log(`警告：本轮未解析到场次信息，沿用上一轮场次（stageId=${prev.stage.id}）`);
+    await alertAdmin('stage_missing', '场次未解析', `本轮未解析到场次信息，沿用上一轮场次（stageId=${prev.stage.id}），新场次切换检测可能延迟。`);
     snap.stage = prev.stage;
     CURRENT_STAGE_ID = prev.stage.id;
   }
