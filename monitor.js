@@ -857,6 +857,21 @@ async function main() {
     process.exit(0);
   }
 
+  // 防御：风控降级页（缺少时段模块 → 场次解析不到 + 时段商品为 0）
+  // 若上一轮还有在架时段商品，本轮突然一个都没有，说明拿到的是降级页而不是真的全下架。
+  // 直接写快照会把时段商品误记为下架，下一轮正常页面回来时又全部"重新上架"，造成刷屏。
+  if ((!snap.stage || !snap.stage.id) && (snap.stageCount || 0) === 0) {
+    let prevStageCount = 0;
+    try {
+      const ps = JSON.parse(fs.readFileSync(STATE_PATH, 'utf8'));
+      prevStageCount = Object.values(ps.products || {}).filter(p => p.source === 'stage').length;
+    } catch (e) {}
+    if (prevStageCount > 0) {
+      log(`警告：本轮缺少时段模块（场次未解析、时段商品 0 个），疑似风控降级页，沿用上一轮快照，跳过本次`);
+      process.exit(0);
+    }
+  }
+
   // 4) 首跑：建立基线
   if (!fs.existsSync(STATE_PATH)) {
     fs.writeFileSync(STATE_PATH, JSON.stringify(snap, null, 2));
