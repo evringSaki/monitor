@@ -258,11 +258,20 @@ function extractStageData(ad) {
 
   const products = new Map();
   let currentStageId = '';
-  const groups = (best.pgr.content && best.pgr.content.productGroupList) || [];
+  // 兼容两种结构：旧版 pgr.content.productGroupList；新版 pgr.contents[].content.productGroupList
+  const groups = [];
+  if (best.pgr.content && Array.isArray(best.pgr.content.productGroupList)) groups.push(...best.pgr.content.productGroupList);
+  if (Array.isArray(best.pgr.contents)) {
+    best.pgr.contents.forEach(c => {
+      const pg = c && c.content && c.content.productGroupList;
+      if (Array.isArray(pg)) groups.push(...pg);
+    });
+  }
   groups.forEach(g => {
     (g.stageInfoList || []).forEach(s => {
-      const sid = String(s.stageId || '');
-      const list = s.productInfoList || [];
+      const sid = String(s.stageId || g.curStageId || '');
+      const rawList = s.productInfoList || [];
+      const list = Array.isArray(rawList) ? rawList : Object.values(rawList);
       if (list.length) currentStageId = sid;
       list.forEach(p => {
         const ext = p.extension || {};
@@ -285,6 +294,10 @@ function extractStageData(ad) {
       });
     });
   });
+  if (!currentStageId && Array.isArray(best.pgr.contents)) {
+    const c0 = best.pgr.contents.find(c => c && c.stageId);
+    if (c0) currentStageId = String(c0.stageId);
+  }
   return { stages: best.stages, products, currentStageId };
 }
 
