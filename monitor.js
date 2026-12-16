@@ -189,9 +189,13 @@ function extractMainProducts(ad) {
         const pp = (o.pPrice != null && String(o.pPrice) !== '') ? String(o.pPrice)
           : (o.jdPrice != null ? String(o.jdPrice)
             : (o.tkPrice != null ? String(o.tkPrice) : (fb.price || '')));
+        const nm = o.name || o.shortTitle || o.nameCn || o.wname || o.wareName || fb.name || '';
+        // 裸 sku 对象（只有 skuId/sku，无名字无价格）：常见于推荐位/埋点楼层，
+        // 页面偶发返回这类楼层时曾导致一次误报「上新 130 个商品」，这里直接忽略
+        if (!nm && !pp) { Object.values(o).forEach(walk); return; }
         map.set(k, {
           sku: k, source: 'main',
-          name: o.name || o.shortTitle || o.nameCn || o.wname || o.wareName || fb.name || '',
+          name: nm,
           price: pp,
           orig: o.jdPrice != null ? String(o.jdPrice) : (fb.orig || ''),
           shop: o.shopName || fb.shop || '',
