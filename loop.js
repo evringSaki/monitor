@@ -26,6 +26,7 @@ function sleep(ms) {
 }
 
 (async () => {
+  let fetchFailRounds = 0;
   for (let i = 1; i <= TIMES; i++) {
     console.log(`\n===== 第 ${i}/${TIMES} 轮巡检 ${new Date(Date.now() + 8 * 3600e3).toISOString().replace('T', ' ').slice(0, 19)} =====`);
     const r = spawnSync(process.execPath, [path.join(__dirname, 'monitor.js')], {
@@ -33,6 +34,17 @@ function sleep(ms) {
       env: process.env,
     });
     console.log(`第 ${i} 轮结束，退出码 ${r.status}`);
+    if (r.status === 3) fetchFailRounds++;
     if (i < TIMES) await sleep(INTERVAL);
+  }
+  // 只有整轮（全部轮次）都抓取失败才通过 PushPlus 告警，单轮失败属正常抖动不打扰
+  if (fetchFailRounds === TIMES) {
+    console.log(`\n全部 ${TIMES} 轮巡检均抓取失败，发送 PushPlus 告警`);
+    spawnSync(process.execPath, [path.join(__dirname, 'monitor.js')], {
+      stdio: 'inherit',
+      env: Object.assign({}, process.env, { FORCE_ALERT: 'fetch_fail' }),
+    });
+  } else if (fetchFailRounds > 0) {
+    console.log(`\n有 ${fetchFailRounds}/${TIMES} 轮抓取失败，其余轮次正常，不发送告警`);
   }
 })();

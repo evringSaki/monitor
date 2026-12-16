@@ -874,9 +874,8 @@ async function main() {
     }
   }
   if (!html) {
-    log('全部重试均失败（验证页/网络），本次跳过');
-    await alertAdmin('fetch_fail', '抓取失败', '连续 5 次重试均未拿到正常页面（验证页/网络），本轮已跳过。');
-    process.exit(0);
+    log('全部重试均失败（验证页/网络），本轮跳过（整轮巡检全部失败时由循环器统一告警）');
+    process.exit(3);
   }
 
   // 3) 解析
@@ -1380,7 +1379,13 @@ async function mainToday() {
   process.exit(0);
 }
 
-if (process.env.QMSG_TEST === '1') {
+if (process.env.FORCE_ALERT === 'fetch_fail') {
+  // 循环器判定"整轮（全部巡检轮次）都抓取失败"后调用，统一发一次告警
+  (async () => {
+    await alertAdmin('fetch_fail', '抓取失败', `本轮 ${process.env.LOOP_TIMES || 5} 次巡检全部抓取失败（验证页/网络），请检查活动页或网络。`);
+    process.exit(0);
+  })();
+} else if (process.env.QMSG_TEST === '1') {
   // GitHub Actions → Run workflow 勾选 test_push：只发一条测试消息，验证 QQ/微信能否真的收到
   (async () => {
     try {
