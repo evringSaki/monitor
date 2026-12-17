@@ -1053,9 +1053,18 @@ async function main() {
     // 新场次：推"本场全部在售商品"，而不是只推本轮新增——
     // 老商品因 notified 去重不会重复推送，但新场次的清单必须完整（否则用户只看到 11 个/实际 42 个）
     const stageAll = isStageStart
-      ? Object.values(snap.products)
-        .filter(p => p.source === 'flash' || p.source === 'stage' || p.source === 'main')
-        .sort((a, b) => (parseFloat(a.price) || 99999) - (parseFloat(b.price) || 99999))
+      ? (() => {
+        const notifiedSet = new Set(prevNotified);
+        return Object.values(snap.products)
+          .filter(p => p.source === 'flash' || p.source === 'stage' || p.source === 'main')
+          .sort((a, b) => {
+            // 真正没推送过的新品排最前面（否则会被 30 条上限截掉），老品/回归品放后面；组内仍按价格升序
+            const na = notifiedSet.has(a.sku) ? 1 : 0;
+            const nb = notifiedSet.has(b.sku) ? 1 : 0;
+            if (na !== nb) return na - nb;
+            return (parseFloat(a.price) || 99999) - (parseFloat(b.price) || 99999);
+          });
+      })()
       : [];
     const listAll = dedupePush(stageAll.length ? stageAll : ev.addedMain);
     const totalN = listAll.length;
@@ -1083,8 +1092,8 @@ async function main() {
   }
 
   // ===== 1 元商品单独提醒 =====
-  // 大清单里最多展示 50 条，低价商品容易被淹掉；这里把本轮新上/重新上架的 1 元档商品单独推一条
-  // （新场次时清单本身已按价格排序、1 元商品都在最前面，故不重复推）
+  // 大清单只列前 30 条（PushPlus 单条约 2 万字上限），低价商品容易被挤掉；这里把本轮新上/重新上架的 1 元档商品单独推一条
+  // （新场次时清单已含全部商品，且新品排在前面，故不重复推）
   // PushPlus 对同一 token 连续推送有频率限制（code 999 推送频率过快），多条之间留间隔
   await sleep(2000);
   const CHEAP_MAX = Number(process.env.CHEAP_MAX || 2);
