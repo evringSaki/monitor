@@ -768,6 +768,9 @@ function escAttr(s) {
 function qrPageUrl(p) {
   return 'https://evringsaki.github.io/monitor/p/9iqpver7qz.html?t=deep&sku=' + encodeURIComponent(p.sku);
 }
+// 面板页（完整清单）：新场次/上新条目超过 30 条时折叠，消息末尾附面板链接兜底
+const PANEL_URL = 'https://evringsaki.github.io/monitor/p/b4wx39saxv8x.html';
+function panelLink(label) { return " · <a href='" + PANEL_URL + "'>" + (label || '查看面板') + '</a>'; }
 
 // 同一商品常以不同 SKU 出现在时段/楼层与秒杀楼层（如 嘉士利牛肉薄脆饼：时段￥39.9 / 秒杀￥1），
 // 推送时按名字前 6 个字符去重，优先保留秒杀楼层（价格更真实）的版本
@@ -1068,12 +1071,12 @@ async function main() {
     // 深链较长：30 条约 14.6k 字符，叠加变价段仍在 PushPlus 2 万字上限内
     // 标题放不下详情，正文补一行说明
     const sub = isStageStart ? `${label || '新时段'} 开始，本场 ${totalN} 个商品${confirmed ? `（新上 ${confirmed}）` : ''}<br>` : '';
-    let wxBody = sub + productsHtml(listAll.slice(0, 30), newSkuSet) + (totalN > 30 ? `<br>...等共 ${totalN} 个` : '');
+    let wxBody = sub + productsHtml(listAll.slice(0, 30), newSkuSet) + (totalN > 30 ? `<br>...等共 ${totalN} 个` + panelLink('查看全部 ' + totalN + ' 个') : '');
     // 同一轮还有变价：追加"变动"段（旧逻辑用 else-if，上新出现时变价被吞且快照已更新，永远丢失）
     if (hasPrice) {
       wxBody += `<br>——<br>💰 <b>变价 ${ev.priceChanged.length} 个</b><br>` +
         priceChangeHtml(ev.priceChanged.slice(0, 10)) +
-        (ev.priceChanged.length > 10 ? `<br>...等共 ${ev.priceChanged.length} 个` : '');
+        (ev.priceChanged.length > 10 ? `<br>...等共 ${ev.priceChanged.length} 个` + panelLink() : '');
     }
     wxBody += '<br>——<br>时间: ' + ts();
     await pushPlusAll(head, wxBody);
@@ -1092,7 +1095,7 @@ async function main() {
     log(head + '\n' + cheapList.map(p => '  ' + fmtProduct(p)).join('\n'));
     await pushPlusAll(head,
       productsHtml(cheapList.slice(0, 30), cheapSkuSet) +
-      (cheapList.length > 30 ? `<br>...等共 ${cheapList.length} 个` : '') +
+      (cheapList.length > 30 ? `<br>...等共 ${cheapList.length} 个` + panelLink('查看全部 ' + cheapList.length + ' 个') : '') +
       '<br>——<br>时间: ' + ts());
   }
 
@@ -1103,7 +1106,7 @@ async function main() {
     await pushPlusAll(`变价 ${ev.priceChanged.length}件`,
       `当前商品数：${snap.total}（上轮 ${prev.total || '?'}）<br>` +
       priceChangeHtml(ev.priceChanged.slice(0, 10)) +
-      (ev.priceChanged.length > 10 ? `<br>...等共 ${ev.priceChanged.length} 个` : '') + '<br>时间: ' + ts());
+      (ev.priceChanged.length > 10 ? `<br>...等共 ${ev.priceChanged.length} 个` + panelLink() : '') + '<br>时间: ' + ts());
   }
 
   if (hasNew || ev.stageChanged || hasPrice) {
