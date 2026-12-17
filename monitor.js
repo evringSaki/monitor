@@ -787,6 +787,19 @@ function dedupePush(list) {
   return out;
 }
 
+// 新场次清单排序：真正没推送过的新品排最前面（避免被 30 条上限截掉），老品/回归品放后面；组内按价格升序
+function sortStageProducts(products, notifiedList) {
+  const notifiedSet = new Set(notifiedList || []);
+  return products
+    .filter(p => p.source === 'flash' || p.source === 'stage' || p.source === 'main')
+    .sort((a, b) => {
+      const na = notifiedSet.has(a.sku) ? 1 : 0;
+      const nb = notifiedSet.has(b.sku) ? 1 : 0;
+      if (na !== nb) return na - nb;
+      return (parseFloat(a.price) || 99999) - (parseFloat(b.price) || 99999);
+    });
+}
+
 // items：商品数组；newSkus：本轮新品 SKU 集合（只有新品才附「二维码·链接」）
 function productsHtml(items, newSkus) {
   const linkSet = newSkus || null;
@@ -1053,18 +1066,7 @@ async function main() {
     // 新场次：推"本场全部在售商品"，而不是只推本轮新增——
     // 老商品因 notified 去重不会重复推送，但新场次的清单必须完整（否则用户只看到 11 个/实际 42 个）
     const stageAll = isStageStart
-      ? (() => {
-        const notifiedSet = new Set(prevNotified);
-        return Object.values(snap.products)
-          .filter(p => p.source === 'flash' || p.source === 'stage' || p.source === 'main')
-          .sort((a, b) => {
-            // 真正没推送过的新品排最前面（否则会被 30 条上限截掉），老品/回归品放后面；组内仍按价格升序
-            const na = notifiedSet.has(a.sku) ? 1 : 0;
-            const nb = notifiedSet.has(b.sku) ? 1 : 0;
-            if (na !== nb) return na - nb;
-            return (parseFloat(a.price) || 99999) - (parseFloat(b.price) || 99999);
-          });
-      })()
+      ? sortStageProducts(Object.values(snap.products), prevNotified)
       : [];
     const listAll = dedupePush(stageAll.length ? stageAll : ev.addedMain);
     const totalN = listAll.length;
@@ -1419,4 +1421,4 @@ if (process.env.FORCE_ALERT === 'fetch_fail') {
 }
 
 // 供 qmsg_selftest.js 复用（验证推送是否真的送达 QQ，而不只是接口返回 success）
-module.exports = { sanitizeForQmsg, cleanName, qmsgPush, qmsgPushList, pushPlusSend, pushPlusQQSend, pushPlusAppSend, pushPlusAll, productsHtml, priceChangeHtml, qmsgSend, qmsgStatus, qmsgSendChecked, fallbackForQmsg, QMSG_STATUS_TEXT };
+module.exports = { sortStageProducts, sanitizeForQmsg, cleanName, qmsgPush, qmsgPushList, pushPlusSend, pushPlusQQSend, pushPlusAppSend, pushPlusAll, productsHtml, priceChangeHtml, qmsgSend, qmsgStatus, qmsgSendChecked, fallbackForQmsg, QMSG_STATUS_TEXT };
