@@ -37,6 +37,12 @@ const PUSHPLUS_TOKEN = process.env.PUSHPLUS_TOKEN || '';
 const HOTZONE_CONFIRM_N = 2;
 // 验证页特征词（首项用 Unicode 转义书写，行为完全一致，只是源码里不出现站点品牌词）
 const VERIFY_PHRASES = ['\u4eac\u4e1c\u9a8c\u8bc1', '验证一下', '请完成验证', 'robot', 'captcha', '访问频次'];
+// 空壳页判定：页面偶发只返回 39KB 左右的「加载失败，请点击重试」壳页（无 __react_data__），
+// 属临时异常而非改版，应重试而不是直接按"解析失败"告警；
+// 若页面很大却仍无 __react_data__，才视为结构真的变了（交给解析阶段报解析失败）
+function isShellPage(html) {
+  return !!html && !/window\.__react_data__\s*=/.test(html) && html.length < 300000;
+}
 
 // ================= 工具 =================
 // 北京时间（无论本地还是 GitHub Actions 的 UTC 服务器都显示正确时区）
@@ -882,6 +888,9 @@ async function main() {
       if (VERIFY_PHRASES.some(p => html.includes(p))) {
         log(`第 ${attempt}/${MAX_RETRY} 次命中验证页，稍后${viaJina ? '重试' : '换 UA 重试'}`);
         html = null;
+      } else if (isShellPage(html)) {
+        log(`第 ${attempt}/${MAX_RETRY} 次拿到空壳页（无 __react_data__，长度 ${html.length}），稍后重试`);
+        html = null;
       } else {
         log(`第 ${attempt} 次尝试${viaJina ? '（jina中转）' : '（直连）'}获取到真实页面，长度 ${html.length}`);
         break;
@@ -894,7 +903,7 @@ async function main() {
     }
   }
   if (!html) {
-    log('全部重试均失败（验证页/网络），本轮跳过（整轮巡检全部失败时由循环器统一告警）');
+    log('全部重试均失败（验证页/空壳页/网络），本轮跳过（整轮巡检全部失败时由循环器统一告警）');
     process.exit(3);
   }
 
@@ -986,6 +995,8 @@ async function main() {
   }
 
   const ev = diffSnapshots(prev, snap);
+  // 保留告警冷却时间戳（否则正常轮写回快照时会把 alertState 抹掉，导致冷却失效重复告警）
+  if (prev && prev.alertState) snap.alertState = prev.alertState;
   // 价格册：记录 tracked 商品的最新价，楼层轮换导致商品短暂消失时仍保留 3 天，
   // 重现时可对比出变价（否则消失期间的旧价丢失，变价永远检测不到）
   const bookNow = Date.now();
@@ -1421,4 +1432,4 @@ if (process.env.FORCE_ALERT === 'fetch_fail') {
 }
 
 // 供 qmsg_selftest.js 复用（验证推送是否真的送达 QQ，而不只是接口返回 success）
-module.exports = { sortStageProducts, sanitizeForQmsg, cleanName, qmsgPush, qmsgPushList, pushPlusSend, pushPlusQQSend, pushPlusAppSend, pushPlusAll, productsHtml, priceChangeHtml, qmsgSend, qmsgStatus, qmsgSendChecked, fallbackForQmsg, QMSG_STATUS_TEXT };
+module.exports = { sortStageProducts, isShellPage, sanitizeForQmsg, cleanName, qmsgPush, qmsgPushList, pushPlusSend, pushPlusQQSend, pushPlusAppSend, pushPlusAll, productsHtml, priceChangeHtml, qmsgSend, qmsgStatus, qmsgSendChecked, fallbackForQmsg, QMSG_STATUS_TEXT };
