@@ -375,7 +375,7 @@ function extractStageData(ad) {
         // 限购：extension.limitCount 优先，其次促销限购 limitCount / scaleBuyLimit
         let limit = '';
         for (const v of [ext.limitCount, promo.limitCount, promo.scaleBuyLimit]) {
-          if (v != null && String(v) !== '') { limit = String(v); break; }
+          if (v != null && String(v) !== '' && Number(v) > 0) { limit = String(v); break; }
         }
         const name = cfg.copyWriting || ext.shortTitle || pickPreviewName(p, cfg, ext) || '';
         products.set(sku, {
@@ -426,7 +426,7 @@ function extractFlashProducts(ad) {
         }
         let limit = '';
         for (const v of [promo.limitCount, promo.scaleBuyLimit]) {
-          if (v != null && String(v) !== '') { limit = String(v); break; }
+          if (v != null && String(v) !== '' && Number(v) > 0) { limit = String(v); break; }
         }
         out.set(sku, {
           sku, source: 'flash',
@@ -1111,7 +1111,7 @@ function extractPreviewFromHtml(html, stageId, opts) {
           // 限购：extension.limitCount 优先，其次促销限购 limitCount / scaleBuyLimit
           let limit = '';
           for (const v of [ext.limitCount, promo.limitCount, promo.scaleBuyLimit]) {
-            if (v != null && String(v) !== '') { limit = String(v); break; }
+            if (v != null && String(v) !== '' && Number(v) > 0) { limit = String(v); break; }
           }
           products.push({
             sku,
