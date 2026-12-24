@@ -4,180 +4,234 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>上新监控 · 云端面板</title>
+<title>好物速览</title>
 <style>
-:root{--bg:#0f1420;--card:#171e2e;--card2:#1d2540;--line:#2a3454;--txt:#e8ecf5;--dim:#8b95ad;--acc:#4f8cff;--ok:#2ecc71;--bad:#ff5252}
+:root{
+  --bg:#f3f6fb; --card:#ffffff; --soft:#f7f9fd; --line:#e4e9f3; --txt:#1b2436; --dim:#7d89a1;
+  --acc:#0f9d8a; --acc-soft:#e3f7f2; --blue:#4c6fff; --blue-soft:#eef1ff; --amber:#c2700a;
+  --amber-soft:#fff4e2; --rose:#d9485f; --rose-soft:#ffeef1; --bad:#d6334a; --ok:#12a67f;
+  --shadow:0 8px 24px rgba(31,50,90,.08);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:"Segoe UI","Microsoft YaHei",sans-serif;padding:16px;max-width:1100px;margin:0 auto}
-h1{font-size:20px;display:flex;align-items:center;gap:10px}
-h1 .dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.4}}
-.sub{color:var(--dim);font-size:12px;margin:6px 0 14px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.card .k{color:var(--dim);font-size:11px;margin-bottom:4px}
-.card .v{font-size:20px;font-weight:600}
-.card .v small{font-size:11px;color:var(--dim);font-weight:400}
-.alert{background:linear-gradient(90deg,#123b23,#17de6e22);border:1px solid #1f6b3a;border-radius:10px;padding:10px 14px;margin-bottom:12px;display:none}
-.alert.show{display:block}
-.alert b{color:var(--ok)}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.toolbar input,.toolbar select{background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:7px 10px;font-size:13px;outline:none}
-button{background:var(--acc);color:#fff;border:none;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer;font-weight:600}
-button:disabled{opacity:.5}
-label.chk{display:flex;align-items:center;gap:5px;color:var(--dim);font-size:12px;cursor:pointer}
-table{width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden}
-th{text-align:left;color:var(--dim);font-size:11px;padding:9px 10px;border-bottom:1px solid var(--line)}
-td{padding:9px 10px;font-size:12px;border-bottom:1px solid #202944}
-tr:hover td{background:#1a2238}
-.tag{display:inline-block;padding:1px 7px;border-radius:20px;font-size:10px;margin-right:3px}
-.tag.main{background:#1c3a6e;color:#7fb0ff}
-.tag.stage{background:#3d2f14;color:#ffce67}
-.tag.flash{background:#4a1d1d;color:#ff8a7a}
-.tag.new{background:#12402a;color:#4ade80}
-a{color:var(--acc);text-decoration:none}
-.empty{text-align:center;color:var(--dim);padding:30px}
-#err{color:var(--bad);font-size:12px;margin:8px 0;display:none}
-h2{font-size:15px;margin:16px 0 8px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
-h2 small{color:var(--dim);font-weight:400;font-size:12px}
-.up-card{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
-.up-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);background:#192136}
-.up-head b{font-size:14px}
-.up-meta{color:var(--dim);font-size:12px}
-.up-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px 0}
-.pill{background:var(--card2);border:1px solid var(--line);color:var(--dim);border-radius:20px;padding:3px 10px;font-size:12px;cursor:pointer;user-select:none}
-.pill.on{background:#1c3a6e;border-color:#2f5aa8;color:#bfd6ff}
-.up-scroll{max-height:380px;overflow:auto}
-.tag.tsub{background:#3d2f14;color:#ffce67}
-body.locked .stats,body.locked h2,body.locked #upcoming,body.locked .toolbar,body.locked table,body.locked .empty,body.locked .alert{display:none!important}
-.gate{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
-.gate .k{font-size:14px;margin-bottom:8px}
-.gate input{flex:1;min-width:160px;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font-size:13px;outline:none}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--txt);min-height:100vh;padding:18px 14px 46px;max-width:1180px;margin:0 auto;line-height:1.45;
+  background:
+    radial-gradient(900px 420px at 0% -5%, #d9f6ee 0, rgba(217,246,238,0) 60%),
+    radial-gradient(820px 420px at 100% 0%, #e2e9ff 0, rgba(226,233,255,0) 58%),
+    var(--bg);
+}
+a{color:var(--blue);text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select{font-family:inherit;outline:none}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:9px;font-size:21px;font-weight:700;letter-spacing:.5px}
+.logo{width:30px;height:30px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#17b89f,#4c6fff);color:#fff;font-size:14px;box-shadow:0 6px 14px rgba(23,184,159,.35)}
+.sub{font-size:12px;color:var(--dim);margin-top:4px;padding-left:39px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 15px;border-radius:999px;font-size:13px;font-weight:600;
+  background:var(--card);border:1px solid var(--line);color:var(--txt);box-shadow:0 2px 8px rgba(31,50,90,.06);transition:.15s}
+.btn:hover{border-color:#cfd8e8;transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.btn.pri{background:linear-gradient(135deg,#17b89f,#0f9d8a);color:#fff;border-color:transparent;box-shadow:0 6px 16px rgba(15,157,138,.28)}
+
+.overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.ov{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 15px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.ov::after{content:"";position:absolute;right:-18px;top:-18px;width:56px;height:56px;border-radius:50%;background:var(--acc-soft);opacity:.8}
+.ov.b::after{background:var(--blue-soft)}
+.ov.c::after{background:var(--amber-soft)}
+.ov .lab{font-size:11px;color:var(--dim);letter-spacing:.4px;margin-bottom:5px;position:relative;z-index:1}
+.ov .val{font-size:22px;font-weight:700;line-height:1.2;position:relative;z-index:1}
+.ov .val small{font-size:11px;font-weight:500;color:var(--dim);margin-left:4px}
+.ov .val.tiny{font-size:13px;font-weight:600;padding-top:5px}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.panel-h{display:flex;align-items:center;gap:9px;padding:15px 18px 12px;flex-wrap:wrap}
+.panel-h h2{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.panel-h h2::before{content:"";width:4px;height:16px;border-radius:4px;background:linear-gradient(180deg,#17b89f,#4c6fff)}
+.panel-h .note{font-size:12px;color:var(--dim);font-weight:400}
+
+.gate{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 20px;margin-bottom:18px;box-shadow:var(--shadow);text-align:center;max-width:430px;margin-left:auto;margin-right:auto}
+.gate .lock{width:48px;height:48px;border-radius:16px;background:var(--acc-soft);color:var(--acc);display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px}
+.gate h3{font-size:17px;margin-bottom:6px}
+.gate p{font-size:12px;color:var(--dim);margin-bottom:16px}
+.gate-row{display:flex;gap:8px}
+.gate input{flex:1;min-width:0;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--txt)}
+.gate input:focus{border-color:var(--acc);background:#fff}
+.gate-err{color:var(--bad);font-size:12px;margin-top:10px;min-height:16px}
+body.locked .overview,body.locked .panel,body.locked #panelMain{display:none!important}
+
+.pv-wrap{padding:0 14px 14px}
+.pv{background:var(--soft);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden}
+.pv:last-child{margin-bottom:0}
+.pv-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 14px;background:linear-gradient(90deg,#e8f8f4,#eef3ff)}
+.pv-time{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.pv-time .day{font-size:11px;font-weight:600;color:var(--acc);background:#fff;border:1px solid #cceee6;padding:2px 8px;border-radius:999px}
+.pv-meta{font-size:12px;color:var(--dim)}
+.pv-pills{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0}
+.pill{padding:4px 11px;border-radius:999px;font-size:12px;font-weight:500;background:#fff;border:1px solid var(--line);color:var(--dim);cursor:pointer;user-select:none;transition:.15s}
+.pill:hover{border-color:#bfd0e6}
+.pill.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 4px 10px rgba(15,157,138,.25)}
+.pv-scroll{max-height:430px;overflow:auto;padding:12px 14px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.thing{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 11px;transition:.15s}
+.thing:hover{border-color:#c5d4ee;box-shadow:0 4px 12px rgba(31,50,90,.07)}
+.thing .nm{font-size:13px;font-weight:600;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.thing .nm a{color:var(--txt)}
+.thing .nm a:hover{color:var(--blue)}
+.price-line{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:7px 0 5px}
+.price-now{font-size:17px;font-weight:800;color:var(--rose)}
+.price-sub{font-size:11px;color:var(--dim)}
+.price-sub s{margin-right:5px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.chip{font-size:10px;padding:2px 7px;border-radius:6px;background:var(--soft);border:1px solid var(--line);color:var(--dim)}
+.chip.tab{background:var(--amber-soft);border-color:#f3dfbd;color:var(--amber)}
+.chip.stk{background:var(--acc-soft);border-color:#c8eee5;color:#0c7f70}
+.chip.lmt{background:var(--blue-soft);border-color:#d6defc;color:#3a55d6}
+.thing-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:var(--dim)}
+.thing-foot .sku{font-family:ui-monospace,Consolas,monospace;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thing-foot a{font-weight:600;white-space:nowrap}
+.pv-empty{padding:18px 14px 20px;text-align:center;color:var(--dim);font-size:13px}
+
+.tools{display:flex;flex-wrap:wrap;gap:9px;padding:0 16px 13px;align-items:center}
+.search{flex:1 1 190px;min-width:150px;position:relative}
+.search input{width:100%;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 12px 9px 32px;font-size:13px;color:var(--txt)}
+.search input:focus{border-color:var(--blue);background:#fff}
+.search::before{content:"⌕";position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--dim);font-size:16px}
+.seg{display:flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{padding:6px 11px;border-radius:9px;font-size:12px;color:var(--dim);font-weight:500}
+.seg button.on{background:#fff;color:var(--txt);font-weight:700;box-shadow:0 2px 6px rgba(31,50,90,.1)}
+.num{width:76px;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 9px;font-size:12px;color:var(--txt)}
+.num:focus{border-color:var(--blue);background:#fff}
+.switch{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--dim);cursor:pointer;user-select:none;margin-left:auto}
+.switch input{display:none}
+.switch .track{width:34px;height:20px;border-radius:999px;background:#d9e1ee;position:relative;transition:.18s}
+.switch .track::after{content:"";width:16px;height:16px;border-radius:50%;background:#fff;position:absolute;top:2px;left:2px;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch input:checked + .track{background:var(--acc)}
+.switch input:checked + .track::after{left:16px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:11px;padding:0 16px 16px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;transition:.16s;display:flex;flex-direction:column;gap:7px}
+.item:hover{border-color:#c5d4ee;box-shadow:0 6px 18px rgba(31,50,90,.08);transform:translateY(-1px)}
+.item .head{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.item .nm{font-size:13px;font-weight:600;line-height:1.42;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:37px}
+.item .nm a{color:var(--txt)}
+.item .nm a:hover{color:var(--blue)}
+.item .price-line{margin:0 0 1px}
+.item .price-now{font-size:18px}
+.item .orig{font-size:11px;color:var(--dim);text-decoration:line-through}
+.item .meta{font-size:11px;color:var(--dim);display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:16px}
+.item .bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:7px;border-top:1px dashed var(--line)}
+.item .bottom .sku{font-family:ui-monospace,Consolas,monospace;font-size:10px;color:var(--dim)}
+.item .bottom a{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--blue-soft);color:var(--blue)}
+.empty{text-align:center;color:var(--dim);padding:28px 16px 34px;font-size:13px}
+#err{display:none;margin:0 16px 12px;padding:9px 12px;border-radius:10px;background:var(--rose-soft);color:var(--bad);font-size:12px}
+.tag{display:inline-block;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:700}
+.tag.stage{background:var(--amber-soft);color:var(--amber)}
+.tag.flash{background:var(--rose-soft);color:var(--rose)}
+.tag.main{background:var(--blue-soft);color:var(--blue)}
+.tag.new{background:#e5f8ef;color:var(--ok)}
+
+@media (max-width:640px){
+  body{padding:14px 10px 36px}
+  .brand{font-size:18px}
+  .logo{width:27px;height:27px;font-size:13px}
+  .sub{padding-left:36px}
+  .overview{gap:8px}
+  .ov{padding:11px 11px;border-radius:14px}
+  .ov .val{font-size:18px}
+  .ov .val.tiny{font-size:11px}
+  .panel{border-radius:15px}
+  .panel-h{padding:13px 13px 10px}
+  .pv-wrap{padding:0 10px 10px}
+  .pv-scroll{padding:10px;grid-template-columns:1fr;max-height:460px}
+  .tools{padding:0 12px 12px;gap:7px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:0 10px 12px}
+  .item{padding:9px;border-radius:12px;gap:5px}
+  .item .nm{font-size:12px;min-height:34px}
+  .item .price-now{font-size:16px}
+  .item .bottom .sku{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .switch{margin-left:0}
+}
 </style>
 </head>
 <body class="locked">
-<h1><span class="dot" id="dot"></span>上新监控 · 云端面板 <button style="margin-left:auto" onclick="load(true)">⟳ 刷新</button></h1>
-<div class="sub">数据源：GitHub 仓库快照（Actions 每 5 分钟更新）· 本页每 5 分钟自动刷新 · 手机/电脑随时打开</div>
 
-<div class="alert" id="alert"></div>
+<header class="top">
+  <div>
+    <div class="brand"><span class="logo">◆</span>好物速览</div>
+    <div class="sub">数据每 5 分钟自动同步 · 仅限本人查看</div>
+  </div>
+  <button class="btn pri" id="refreshBtn" onclick="load(true)">⟳ 刷新</button>
+</header>
 
 <div class="gate" id="gate" style="display:none">
-  <div class="k">🔒 面板数据已加密，请输入访问口令（从推送链接点开会自动带入）</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">
-    <input id="gateKey" type="password" placeholder="访问口令" onkeydown="if(event.key==='Enter')submitGate()">
-    <button onclick="submitGate()">进入</button>
+  <div class="lock">🔒</div>
+  <h3>内容已加密</h3>
+  <p>请输入访问口令，或从推送消息里的链接直接打开</p>
+  <div class="gate-row">
+    <input id="gateKey" type="password" placeholder="访问口令" autocomplete="off" onkeydown="if(event.key==='Enter')submitGate()">
+    <button class="btn pri" onclick="submitGate()">进入</button>
   </div>
-  <div id="gateErr" style="color:var(--bad);font-size:12px;margin-top:6px"></div>
+  <div class="gate-err" id="gateErr"></div>
 </div>
 
-<div class="stats">
-<div class="card"><div class="k">商品总数</div><div class="v" id="stTotal">-</div></div>
-<div class="card"><div class="k">当前场次</div><div class="v" id="stStage">-</div></div>
-<div class="card"><div class="k">快照时间（北京）</div><div class="v" id="stTime" style="font-size:13px">-</div></div>
+<div class="overview" id="overview">
+  <div class="ov"><div class="lab">在架商品</div><div class="val" id="stTotal">-</div></div>
+  <div class="ov b"><div class="lab">当前时段</div><div class="val" id="stStage">-</div></div>
+  <div class="ov c"><div class="lab">同步时间（北京）</div><div class="val tiny" id="stTime">-</div></div>
 </div>
 
-<h2>⏳ 下一场预告 <small id="upSummary"></small></h2>
-<div id="upcoming"></div>
-
-<div class="toolbar">
-<select id="src" onchange="render()">
-<option value="all" selected>全部商品</option>
-<option value="flash">🔥 秒杀商品</option>
-<option value="stage">⏰ 时段商品</option>
-<option value="main">楼层商品</option>
-</select>
-<input id="q" placeholder="筛选商品名 / SKU / 店铺…" style="min-width:200px" oninput="render()">
-<input id="pmin" type="number" placeholder="价格≥" style="width:80px" oninput="render()">
-<input id="pmax" type="number" placeholder="价格≤" style="width:80px" oninput="render()">
-<label class="chk"><input type="checkbox" id="onlyNew" onchange="render()">只看新上</label>
+<div class="panel">
+  <div class="panel-h">
+    <h2>下一场预告</h2>
+    <span class="note" id="upSummary">开抢前提前抓取</span>
+  </div>
+  <div class="pv-wrap" id="upcoming"><div class="pv-empty">加载中…</div></div>
 </div>
 
-<table>
-<thead><tr><th>商品 <span id="shownCnt" style="color:var(--acc)"></span></th><th>价格</th><th>库存/限购</th><th>店铺</th><th>SKU</th><th>链接</th></tr></thead>
-<tbody id="rows"></tbody>
-</table>
-<div class="empty" id="empty" style="display:none">快照暂无数据</div>
-<div id="err"></div>
+<div class="panel" id="panelMain">
+  <div class="panel-h">
+    <h2>商品清单</h2>
+    <span class="note" id="shownCnt"></span>
+  </div>
+  <div class="tools">
+    <div class="search"><input id="q" placeholder="搜商品名 / SKU / 店铺" oninput="render()"></div>
+    <div class="seg" id="srcSeg">
+      <button data-src="all" class="on" onclick="setSrc('all')">全部</button>
+      <button data-src="flash" onclick="setSrc('flash')">秒杀</button>
+      <button data-src="stage" onclick="setSrc('stage')">时段</button>
+      <button data-src="main" onclick="setSrc('main')">楼层</button>
+    </div>
+    <input id="pmin" class="num" type="number" placeholder="最低价" oninput="render()">
+    <input id="pmax" class="num" type="number" placeholder="最高价" oninput="render()">
+    <label class="switch"><input type="checkbox" id="onlyNew" onchange="render()"><span class="track"></span>只看新上</label>
+  </div>
+  <div id="err"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none">没有符合条件的商品</div>
+</div>
 
 <script>
-// 数据源：优先同域（GitHub Pages 会把仓库里的 data/ 一起发布，国内可直连）
-// 备选 raw.githubusercontent（需代理，作为兜底）
 const SOURCES = [
   '../data/snapshot.json',
   'https://raw.githubusercontent.com/evringSaki/monitor/main/data/snapshot.json',
 ];
 let DATA = { total: 0, products: {} };
+let PANEL_PASS = '';
+let SRC_FILTER = 'all';
 const UP_FILTER = {};
 
 function escHtml(s) {
   return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
-
-// 下一场预告区：数据来自快照 upcoming（monitor 每轮实时抓取 linkStage/linkTab）
-// 只展示有名字/有价格的时段商品，热区图片位（无名称无价格）不进入预告
-function renderUpcoming() {
-  const wrap = document.getElementById('upcoming');
-  const summary = document.getElementById('upSummary');
-  const up = DATA.upcoming || {};
-  const sids = Object.keys(up).sort((a, b) => String(up[a].time || '').localeCompare(String(up[b].time || '')));
-  let totalUp = 0;
-  const html = sids.map(sid => {
-    const r = up[sid];
-    if (!r) return '';
-    const prods = Object.values(r.products || {}).filter(p => p && p.name && p.price);
-    if (!prods.length) return '';
-    totalUp += prods.length;
-    const tabs = {};
-    prods.forEach(p => { const nm = p.tabName || ''; if (nm) tabs[nm] = (tabs[nm] || 0) + 1; });
-    const cur = UP_FILTER[sid] || 'all';
-    const tabNames = Object.keys(tabs);
-    const pills = tabNames.length > 1
-      ? '<div class="up-tabs">'
-        + '<span class="pill' + (cur === 'all' ? ' on' : '') + '" data-sid="' + escHtml(sid) + '" data-tab="all">全部 ' + prods.length + '</span>'
-        + tabNames.map(nm => '<span class="pill' + (cur === nm ? ' on' : '') + '" data-sid="' + escHtml(sid) + '" data-tab="' + escHtml(nm) + '">' + escHtml(nm) + ' ' + tabs[nm] + '</span>').join('')
-        + '</div>'
-      : '';
-    const shown = prods
-      .filter(p => cur === 'all' || (p.tabName || '') === cur)
-      .sort((a, b) => (parseFloat(a.price) || 99999) - (parseFloat(b.price) || 99999));
-    const timeStr = String(r.time || '').slice(5, 16);
-    const upd = r.updatedAt ? utcToBJ(r.updatedAt).slice(11, 16) : '';
-    const rows = shown.map(p => {
-      const nm = escHtml((p.name || '').slice(0, 46));
-      const tabTag = p.tabName ? '<span class="tag tsub">' + escHtml(p.tabName) + '</span> ' : '';
-      const extra = [p.stock && '库存' + p.stock, p.limit && '限购' + p.limit].filter(Boolean).join(' / ') || '-';
-      return '<tr><td>' + tabTag + nm + '</td>'
-        + '<td><b>￥' + escHtml(p.price) + '</b>'
-        + (p.now && p.now !== p.price ? ' <span style="color:var(--dim);font-size:11px">现价￥' + escHtml(p.now) + '</span>' : '')
-        + (p.orig && p.orig !== p.price ? ' <s style="color:var(--dim);font-weight:400">日常价￥' + escHtml(p.orig) + '</s>' : '') + '</td>'
-        + '<td>' + escHtml(extra) + '</td>'
-        + '<td>' + escHtml((p.shop || '-').slice(0, 18)) + '</td>'
-        + '<td style="color:var(--dim)">' + escHtml(p.sku) + '</td>'
-        + '<td><a href="https://item.m.jd.com/product/' + encodeURIComponent(p.sku) + '.html" target="_blank">打开</a></td></tr>';
-    }).join('');
-    return '<div class="up-card"><div class="up-head"><b>' + escHtml(timeStr) + ' 场</b>'
-      + '<span class="up-meta">共 ' + prods.length + ' 件'
-      + (tabNames.length > 1 ? ' · ' + tabNames.length + ' 个子专场' : '')
-      + (upd ? ' · 更新 ' + escHtml(upd) : '') + '</span></div>'
-      + pills
-      + '<div class="up-scroll"><table><thead><tr><th>商品</th><th>价格</th><th>库存/限购</th><th>店铺</th><th>SKU</th><th>链接</th></tr></thead><tbody>'
-      + rows + '</tbody></table></div></div>';
-  }).join('');
-  summary.textContent = totalUp ? ('共 ' + sids.filter(s => up[s] && Object.values(up[s].products || {}).some(p => p && p.name && p.price)).length + ' 场 · ' + totalUp + ' 件（开抢前提前抓取，实时更新）') : '';
-  wrap.innerHTML = html || '<div class="empty">暂无预告数据（京东尚未下发下一场商品）</div>';
-  wrap.querySelectorAll('.pill').forEach(el => {
-    el.onclick = () => { UP_FILTER[el.dataset.sid] = el.dataset.tab; renderUpcoming(); };
-  });
-}
-
 function utcToBJ(t) {
   if (!t) return '-';
   const d = new Date(t);
+  if (isNaN(d.getTime())) return '-';
   return new Date(d.getTime() + 8 * 3600e3).toISOString().replace('T', ' ').slice(0, 16);
 }
-
-let PANEL_PASS = '';
-
 function getHashKey() {
   const m = /(?:^|[#&])k=([^&]+)/.exec(location.hash || '');
   return m ? decodeURIComponent(m[1]) : '';
@@ -189,7 +243,7 @@ function b64ToBuf(b64) {
   return u;
 }
 async function decryptSnapshot(env, password) {
-  if (!window.crypto || !crypto.subtle) throw new Error('当前环境不支持 WebCrypto（需 https 打开）');
+  if (!window.crypto || !crypto.subtle) throw new Error('当前环境不支持解密（请用 https 打开）');
   const enc = new TextEncoder();
   const km = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
   const key = await crypto.subtle.deriveKey(
@@ -217,8 +271,8 @@ async function submitGate() {
 }
 
 async function load(manual) {
-  const btn = document.querySelector('h1 button');
-  if (manual) { btn.disabled = true; btn.textContent = '拉取中…'; }
+  const btn = document.getElementById('refreshBtn');
+  if (manual) { btn.disabled = true; btn.textContent = '同步中…'; }
   try {
     let lastErr = null, rawEnv = null;
     for (const src of SOURCES) {
@@ -231,11 +285,11 @@ async function load(manual) {
       } catch (e) { lastErr = e; }
     }
     if (lastErr) throw lastErr;
-    document.body.classList.remove('locked');
     if (rawEnv && rawEnv.enc) {
       let pass = getHashKey() || PANEL_PASS || '';
       if (!pass) { try { pass = sessionStorage.getItem('panel_key') || ''; } catch (e) {} }
       if (!pass) {
+        DATA = { total: 0, products: {} };
         showGate('');
         document.getElementById('err').style.display = 'none';
         render();
@@ -249,9 +303,8 @@ async function load(manual) {
         try { sessionStorage.removeItem('panel_key'); } catch (e) {}
         if (getHashKey()) history.replaceState(null, '', location.pathname + location.search);
         DATA = { total: 0, products: {} };
-        showGate('口令错误或数据损坏，请重新输入');
+        showGate('口令不正确，请重新输入');
         document.getElementById('err').style.display = 'none';
-        document.getElementById('dot').style.background = 'var(--bad)';
         render();
         if (manual) { btn.disabled = false; btn.textContent = '⟳ 刷新'; }
         return;
@@ -265,67 +318,138 @@ async function load(manual) {
       DATA = rawEnv || { total: 0, products: {} };
     }
     document.getElementById('err').style.display = 'none';
-    document.getElementById('dot').style.background = 'var(--ok)';
     render();
   } catch (e) {
-    document.getElementById('err').textContent = '拉取失败: ' + e.message;
-    document.getElementById('err').style.display = 'block';
-    document.getElementById('dot').style.background = 'var(--bad)';
+    const er = document.getElementById('err');
+    er.textContent = '拉取失败：' + e.message;
+    er.style.display = 'block';
   }
   if (manual) { btn.disabled = false; btn.textContent = '⟳ 刷新'; }
 }
 
+function setSrc(s) {
+  SRC_FILTER = s;
+  document.querySelectorAll('#srcSeg button').forEach(b => b.classList.toggle('on', b.dataset.src === s));
+  render();
+}
+
+function priceHtml(p) {
+  const now = p.price ? '￥' + escHtml(p.price) : '-';
+  let extra = '';
+  if (p.now && p.now !== p.price) extra += '<span class="price-sub">现价￥' + escHtml(p.now) + '</span>';
+  if (p.orig && p.orig !== p.price) extra += '<span class="price-sub"><s>日常价￥' + escHtml(p.orig) + '</s></span>';
+  return '<span class="price-now">' + now + '</span>' + extra;
+}
+
+function renderUpcoming() {
+  const wrap = document.getElementById('upcoming');
+  const summary = document.getElementById('upSummary');
+  const up = DATA.upcoming || {};
+  const sids = Object.keys(up).sort((a, b) => String(up[a].time || '').localeCompare(String(up[b].time || '')));
+  const blocks = [];
+  let totalUp = 0, stageN = 0;
+  sids.forEach(sid => {
+    const r = up[sid];
+    if (!r) return;
+    const prods = Object.values(r.products || {}).filter(p => p && p.name && p.price);
+    if (!prods.length) return;
+    stageN++; totalUp += prods.length;
+    const tabs = {};
+    prods.forEach(p => { const nm = p.tabName || ''; if (nm) tabs[nm] = (tabs[nm] || 0) + 1; });
+    const cur = UP_FILTER[sid] || 'all';
+    const tabNames = Object.keys(tabs);
+    const pills = tabNames.length > 1
+      ? '<div class="pv-pills">'
+        + '<span class="pill' + (cur === 'all' ? ' on' : '') + '" data-sid="' + escHtml(sid) + '" data-tab="all">全部 ' + prods.length + '</span>'
+        + tabNames.map(nm => '<span class="pill' + (cur === nm ? ' on' : '') + '" data-sid="' + escHtml(sid) + '" data-tab="' + escHtml(nm) + '">' + escHtml(nm) + ' ' + tabs[nm] + '</span>').join('')
+        + '</div>'
+      : '';
+    const shown = prods.filter(p => cur === 'all' || (p.tabName || '') === cur)
+      .sort((a, b) => (parseFloat(a.price) || 99999) - (parseFloat(b.price) || 99999));
+    const t = String(r.time || '');
+    const date = t.slice(5, 10);
+    const hm = t.slice(11, 16);
+    const upd = r.updatedAt ? utcToBJ(r.updatedAt).slice(11, 16) : '';
+    const cards = shown.map(p => {
+      const chips = [];
+      if (p.tabName) chips.push('<span class="chip tab">' + escHtml(p.tabName) + '</span>');
+      if (p.stock) chips.push('<span class="chip stk">余 ' + escHtml(p.stock) + '</span>');
+      if (p.limit) chips.push('<span class="chip lmt">限购 ' + escHtml(p.limit) + '</span>');
+      return '<div class="thing">'
+        + '<div class="nm"><a href="https://item.m.jd.com/product/' + encodeURIComponent(p.sku) + '.html" target="_blank" rel="noopener">' + escHtml((p.name || '').slice(0, 60)) + '</a></div>'
+        + '<div class="price-line">' + priceHtml(p) + '</div>'
+        + (chips.length ? '<div class="chips">' + chips.join('') + '</div>' : '')
+        + '<div class="thing-foot"><span class="sku">' + escHtml(p.sku) + '</span><a href="https://item.m.jd.com/product/' + encodeURIComponent(p.sku) + '.html" target="_blank" rel="noopener">查看 ↗</a></div>'
+        + '</div>';
+    }).join('');
+    blocks.push('<div class="pv">'
+      + '<div class="pv-top"><div class="pv-time"><span class="day">' + escHtml(date) + '</span>' + escHtml(hm) + ' 场</div>'
+      + '<div class="pv-meta">共 ' + prods.length + ' 件' + (tabNames.length > 1 ? ' · ' + tabNames.length + ' 个专场' : '') + (upd ? ' · ' + escHtml(upd) + ' 更新' : '') + '</div></div>'
+      + pills
+      + '<div class="pv-scroll">' + cards + '</div></div>');
+  });
+  summary.textContent = totalUp ? ('已上架 ' + stageN + ' 场 · ' + totalUp + ' 件 · 开抢前抢先看') : '开抢前提前抓取';
+  wrap.innerHTML = blocks.length ? blocks.join('') : '<div class="pv-empty">暂时没有预告，下一场商品上架后会出现在这里</div>';
+  wrap.querySelectorAll('.pill').forEach(el => {
+    el.onclick = () => { UP_FILTER[el.dataset.sid] = el.dataset.tab; renderUpcoming(); };
+  });
+}
+
+const SRC_LABEL = { stage: ['时段', 'stage'], flash: ['秒杀', 'flash'], main: ['楼层', 'main'] };
+
 function render() {
-  const prods = Object.values(DATA.products || {});
-  document.getElementById('stTotal').textContent = DATA.total || 0;
+  renderUpcoming();
+  const all = Object.values(DATA.products || {}).filter(p => p && (p.name || p.price));
+  document.getElementById('stTotal').textContent = all.length;
   document.getElementById('stTime').textContent = utcToBJ(DATA.time);
 
-  const all = (DATA.stage && DATA.stage.all) || [];
-  const cur = all.find(s => s.id === (DATA.stage && DATA.stage.id));
+  const stages = (DATA.stage && DATA.stage.all) || [];
+  const cur = stages.find(s => s.id === (DATA.stage && DATA.stage.id));
+  const curLabel = cur ? String(cur.time || '').slice(11, 16) : '';
   document.getElementById('stStage').innerHTML = cur
-    ? (cur.time || '').slice(11, 16) + ' <small>' + all.map(x => String(x.time || '').slice(11, 16)).filter(Boolean).join('→') + '</small>'
+    ? escHtml(curLabel) + ' <small>' + stages.map(x => String(x.time || '').slice(11, 16)).filter(Boolean).join(' · ') + '</small>'
     : '-';
-  renderUpcoming();
-
-  const el = document.getElementById('alert');
-  const newCnt = prods.filter(p => p.streak === 1 && (p.source === 'main' || p.source === 'stage')).length;
-  if (newCnt > 0) { el.innerHTML = '🔔 <b>快照中有 ' + newCnt + ' 个本轮新上商品（NEW 标签）</b>'; el.classList.add('show'); }
-  else el.classList.remove('show');
 
   const q = document.getElementById('q').value.trim().toLowerCase();
   const pmin = parseFloat(document.getElementById('pmin').value);
   const pmax = parseFloat(document.getElementById('pmax').value);
-  const src = document.getElementById('src').value;
   const onlyNew = document.getElementById('onlyNew').checked;
 
-  let list = prods.filter(p => {
-    if (src === 'stage' && p.source !== 'stage') return false;
-    if (src === 'main' && p.source !== 'main') return false;
-    if (src === 'flash' && p.source !== 'flash') return false;
-    if (q && !((p.name || '') + p.sku + (p.shop || '')).toLowerCase().includes(q)) return false;
+  const list = all.filter(p => {
+    if (SRC_FILTER !== 'all' && p.source !== SRC_FILTER) return false;
+    if (q && !((p.name || '') + ' ' + p.sku + ' ' + (p.shop || '')).toLowerCase().includes(q)) return false;
     const pr = parseFloat(p.price);
     if (!isNaN(pmin) && !(pr >= pmin)) return false;
     if (!isNaN(pmax) && !(pr <= pmax)) return false;
     if (onlyNew && p.streak !== 1) return false;
     return true;
-  }).sort((a, b) => (b.source === 'main') - (a.source === 'main') || a.sku.localeCompare(b.sku));
+  }).sort((a, b) => {
+    const order = { flash: 0, stage: 1, main: 2 };
+    const oa = order[a.source] == null ? 3 : order[a.source];
+    const ob = order[b.source] == null ? 3 : order[b.source];
+    if (oa !== ob) return oa - ob;
+    return (parseFloat(a.price) || 99999) - (parseFloat(b.price) || 99999);
+  });
 
-  document.getElementById('shownCnt').textContent = '显示 ' + list.length + ' / ' + prods.length + ' 个';
+  document.getElementById('shownCnt').textContent = '显示 ' + list.length + ' / ' + all.length + ' 件';
   document.getElementById('empty').style.display = list.length ? 'none' : 'block';
-  document.getElementById('rows').innerHTML = list.map(p => {
-    const tag = p.source === 'stage' ? '<span class="tag stage">时段</span>'
-      : p.source === 'main' ? '<span class="tag main">楼层</span>'
-        : p.source === 'flash' ? '<span class="tag flash">秒杀</span>' : '';
+  document.getElementById('grid').innerHTML = list.map(p => {
+    const lab = SRC_LABEL[p.source];
+    const tag = lab ? '<span class="tag ' + lab[1] + '">' + lab[0] + '</span>' : '';
     const isNew = p.streak === 1 ? '<span class="tag new">NEW</span>' : '';
-    const name = (p.name || '(未命名)').replace(/</g, '&lt;').slice(0, 46);
-    const extra = [p.stock && '库存' + p.stock, p.limit && '限购' + p.limit].filter(Boolean).join(' / ') || '-';
-    return '<tr><td>' + tag + isNew + ' ' + name + '</td>'
-      + '<td><b>' + (p.price ? '￥' + p.price : '-') + '</b>'
-      + (p.orig && p.orig !== p.price ? ' <s style="color:var(--dim);font-weight:400">￥' + p.orig + '</s>' : '') + '</td>'
-      + '<td>' + extra + '</td>'
-      + '<td>' + (p.shop || '-').slice(0, 18) + '</td>'
-      + '<td style="color:var(--dim)">' + p.sku + '</td>'
-      + '<td><a href="https://item.m.jd.com/product/' + p.sku + '.html" target="_blank">打开</a></td></tr>';
+    const chips = [];
+    if (p.stock) chips.push('<span class="chip stk">库存 ' + escHtml(p.stock) + '</span>');
+    if (p.limit) chips.push('<span class="chip lmt">限购 ' + escHtml(p.limit) + '</span>');
+    const shop = p.shop ? '<span>· ' + escHtml(p.shop) + '</span>' : '';
+    return '<article class="item">'
+      + '<div class="head">' + tag + isNew + '</div>'
+      + '<div class="nm"><a href="https://item.m.jd.com/product/' + encodeURIComponent(p.sku) + '.html" target="_blank" rel="noopener">' + escHtml(p.name || '未命名商品') + '</a></div>'
+      + '<div class="price-line"><span class="price-now">' + (p.price ? '￥' + escHtml(p.price) : '-') + '</span>'
+      + (p.orig && p.orig !== p.price ? '<span class="orig">￥' + escHtml(p.orig) + '</span>' : '') + '</div>'
+      + (chips.length ? '<div class="chips">' + chips.join('') + '</div>' : '')
+      + '<div class="meta">' + shop + '</div>'
+      + '<div class="bottom"><span class="sku">' + escHtml(p.sku) + '</span><a href="https://item.m.jd.com/product/' + encodeURIComponent(p.sku) + '.html" target="_blank" rel="noopener">打开 ↗</a></div>'
+      + '</article>';
   }).join('');
 }
 
