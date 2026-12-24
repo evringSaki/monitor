@@ -415,15 +415,6 @@ function render() {
   const pmax = parseFloat(document.getElementById('pmax').value);
   const onlyNew = document.getElementById('onlyNew').checked;
 
-  // 分段按钮带数量，且当前场次（时段）商品排最前，避免被秒杀商品挤到后面看不到
-  const cnt = { all: all.length, stage: 0, flash: 0, main: 0 };
-  all.forEach(p => { if (cnt[p.source] != null) cnt[p.source]++; });
-  const segNames = { all: '全部', stage: '时段', flash: '秒杀', main: '楼层' };
-  document.querySelectorAll('#srcSeg button').forEach(b => {
-    const k = b.dataset.src;
-    b.textContent = (segNames[k] || k) + ' ' + (cnt[k] || 0);
-  });
-
   const list = all.filter(p => {
     if (SRC_FILTER !== 'all' && p.source !== SRC_FILTER) return false;
     if (q && !((p.name || '') + ' ' + p.sku + ' ' + (p.shop || '')).toLowerCase().includes(q)) return false;
@@ -433,7 +424,7 @@ function render() {
     if (onlyNew && p.streak !== 1) return false;
     return true;
   }).sort((a, b) => {
-    const order = { stage: 0, flash: 1, main: 2 };
+    const order = { flash: 0, stage: 1, main: 2 };
     const oa = order[a.source] == null ? 3 : order[a.source];
     const ob = order[b.source] == null ? 3 : order[b.source];
     if (oa !== ob) return oa - ob;
@@ -445,16 +436,16 @@ function render() {
   document.getElementById('grid').innerHTML = list.map(p => {
     const lab = SRC_LABEL[p.source];
     const tag = lab ? '<span class="tag ' + lab[1] + '">' + lab[0] + '</span>' : '';
-    const isNew = p.streak === 1 ? '<span class="tag new">NEW</span>' : '';
+    const isNew = p.streak === 1 ? '<span class="tag new">更新</span>' : '';
     const chips = [];
-    if (p.stock) chips.push('<span class="chip stk">库存 ' + escHtml(p.stock) + '</span>');
+    if (p.tabName) chips.push('<span class="chip tab">' + escHtml(p.tabName) + '</span>');
+    if (p.stock) chips.push('<span class="chip stk">余 ' + escHtml(p.stock) + '</span>');
     if (p.limit) chips.push('<span class="chip lmt">限购 ' + escHtml(p.limit) + '</span>');
     const shop = p.shop ? '<span>· ' + escHtml(p.shop) + '</span>' : '';
     return '<article class="item">'
       + '<div class="head">' + tag + isNew + '</div>'
       + '<div class="nm"><a href="https://item.m.jd.com/product/' + encodeURIComponent(p.sku) + '.html" target="_blank" rel="noopener">' + escHtml(p.name || '未命名商品') + '</a></div>'
-      + '<div class="price-line"><span class="price-now">' + (p.price ? '￥' + escHtml(p.price) : '-') + '</span>'
-      + (p.orig && p.orig !== p.price ? '<span class="orig">￥' + escHtml(p.orig) + '</span>' : '') + '</div>'
+      + '<div class="price-line">' + priceHtml(p) + '</div>'
       + (chips.length ? '<div class="chips">' + chips.join('') + '</div>' : '')
       + '<div class="meta">' + shop + '</div>'
       + '<div class="bottom"><span class="sku">' + escHtml(p.sku) + '</span><a href="https://item.m.jd.com/product/' + encodeURIComponent(p.sku) + '.html" target="_blank" rel="noopener">打开 ↗</a></div>'

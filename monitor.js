@@ -324,16 +324,23 @@ function extractStageData(ad) {
 
   const products = new Map();
   let currentStageId = '';
-  // 兼容两种结构：旧版 pgr.content.productGroupList；新版 pgr.contents[].content.productGroupList
+  // 子专场 linkTab → 专场名（如 1元抢新 / 折扣抢新 / 美瞳专场）
+  const tabs = {};
+  (((best.pgr.subStages || {}).subTabList) || []).forEach(t => {
+    if (t && t.linkTab != null) tabs[String(t.linkTab)] = String(t.tabName || '');
+  });
+  // 兼容两种结构：旧版 pgr.content.productGroupList；新版 pgr.contents[].content.productGroupList（带 linkTab）
   const groups = [];
-  if (best.pgr.content && Array.isArray(best.pgr.content.productGroupList)) groups.push(...best.pgr.content.productGroupList);
+  if (best.pgr.content && Array.isArray(best.pgr.content.productGroupList)) {
+    best.pgr.content.productGroupList.forEach(g => groups.push({ g, linkTab: '' }));
+  }
   if (Array.isArray(best.pgr.contents)) {
     best.pgr.contents.forEach(c => {
       const pg = c && c.content && c.content.productGroupList;
-      if (Array.isArray(pg)) groups.push(...pg);
+      if (Array.isArray(pg)) pg.forEach(g => groups.push({ g, linkTab: c.linkTab != null ? String(c.linkTab) : '' }));
     });
   }
-  groups.forEach(g => {
+  groups.forEach(({ g, linkTab }) => {
     (g.stageInfoList || []).forEach(s => {
       const sid = String(s.stageId || g.curStageId || '');
       const rawList = s.productInfoList || [];
@@ -343,18 +350,45 @@ function extractStageData(ad) {
         const ext = p.extension || {};
         const cfg = p.productConfigInfo || {};
         const pext = p.productExtInfo || {};
+        const base = p.productBaseInfo || {};
+        const promo = p.productPromoInfo || {};
         const sku = String(ext.spuId != null ? ext.spuId : (ext.skuId != null ? ext.skuId : ''));
         if (!/^\d{5,}$/.test(sku) || products.has(sku)) return;
-        const price = pext.regularPrice != null ? String(pext.regularPrice)
-          : (ext.promoPrice != null ? String(ext.promoPrice)
-            : (p.productBaseInfo && p.productBaseInfo.price != null ? String(p.productBaseInfo.price) : ''));
+        const vstr = v => (v != null && String(v) !== '' ? String(v) : '');
+        // 与预告口径一致：活动价 promoPrice 优先；现价 pPrice（与活动价/日常价不同才留）；日常价 jdPrice
+        const promoPrice = vstr(promo.promoPrice);
+        const nowPrice = vstr(base.pPrice) || vstr(pext.regularPrice) || vstr(base.price);
+        const dailyPrice = vstr(base.jdPrice);
+        const price = promoPrice || nowPrice;
+        let now = '', orig = '';
+        if (dailyPrice && dailyPrice !== price) {
+          if (nowPrice && nowPrice !== price && nowPrice !== dailyPrice) now = nowPrice;
+          orig = dailyPrice;
+        } else if (nowPrice && nowPrice !== price) {
+          now = nowPrice;
+        }
+        // 库存：剩余促销库存优先，其次 promoStock / extension.promoStock
+        let stock = '';
+        for (const v of [promo.leftPromoStock, promo.promoStock, ext.promoStock]) {
+          if (v != null && String(v) !== '') { stock = String(v); break; }
+        }
+        // 限购：extension.limitCount 优先，其次促销限购 limitCount / scaleBuyLimit
+        let limit = '';
+        for (const v of [ext.limitCount, promo.limitCount, promo.scaleBuyLimit]) {
+          if (v != null && String(v) !== '') { limit = String(v); break; }
+        }
+        const name = cfg.copyWriting || ext.shortTitle || pickPreviewName(p, cfg, ext) || '';
         products.set(sku, {
           sku, source: 'stage', stageId: sid,
-          name: cfg.copyWriting || ext.shortTitle || '',
+          name,
           price,
-          stock: ext.promoStock != null ? String(ext.promoStock) : '',
-          limit: ext.limitCount != null ? String(ext.limitCount) : '',
-          shop: ext.shopName || '',
+          now,
+          orig,
+          tab: linkTab,
+          tabName: tabs[linkTab] || '',
+          stock,
+          limit,
+          shop: ext.shopName || base.shopName || '',
           pic: ext.newBackUpPictures || ext.benefitPointProductUrl || '',
         });
       });
@@ -380,13 +414,28 @@ function extractFlashProducts(ad) {
       const b = o.productBaseInfo, promo = o.productPromoInfo;
       const sku = String(b.skuId || b.sku || '');
       if (/^\d{5,}$/.test(sku) && !out.has(sku)) {
+        const vstr = v => (v != null && String(v) !== '' ? String(v) : '');
         const jd = b.jdPrice != null ? String(b.jdPrice) : '';
-        const promoP = promo.promoPrice != null && String(promo.promoPrice) !== '' ? String(promo.promoPrice) : '';
+        const promoP = vstr(promo.promoPrice);
+        const pPrice = vstr(b.pPrice);
+        const price = promoP || jd;
+        const now = (pPrice && pPrice !== price && pPrice !== jd) ? pPrice : '';
+        let stock = '';
+        for (const v of [promo.leftPromoStock, promo.promoStock]) {
+          if (v != null && String(v) !== '') { stock = String(v); break; }
+        }
+        let limit = '';
+        for (const v of [promo.limitCount, promo.scaleBuyLimit]) {
+          if (v != null && String(v) !== '') { limit = String(v); break; }
+        }
         out.set(sku, {
           sku, source: 'flash',
           name: b.name || b.shortTitle || '',
-          price: promoP || jd,           // 现价 = 秒杀专享价
+          price: price,                   // 活动价 = 秒杀专享价
+          now,                            // 现价（与活动价、日常价都不同时才单独标）
           orig: jd,                       // 日常价
+          stock,
+          limit,
           promoStatus: String(promo.promoStatus || ''),
           promoBegin: String(promo.timeBegin || ''),
           promoEnd: String(promo.timeEnd || ''),
@@ -1943,4 +1992,4 @@ if (process.env.FORCE_ALERT === 'fetch_fail') {
 }
 
 // 供 qmsg_selftest.js 复用（验证推送是否真的送达 QQ，而不只是接口返回 success）
-module.exports = { encryptSnapshot, decryptSnapshot, loadState, saveState, sortStageProducts, isShellPage, extractPreviewFromHtml, stripUpcoming, withStageParams, sanitizeForQmsg, cleanName, qmsgPush, qmsgPushList, pushPlusSend, pushPlusQQSend, pushPlusAppSend, pushPlusAll, pushProductSegments, productsHtml, priceChangeHtml, qmsgSend, qmsgStatus, qmsgSendChecked, fallbackForQmsg, QMSG_STATUS_TEXT };
+module.exports = { extractStageData, extractFlashProducts, encryptSnapshot, decryptSnapshot, loadState, saveState, sortStageProducts, isShellPage, extractPreviewFromHtml, stripUpcoming, withStageParams, sanitizeForQmsg, cleanName, qmsgPush, qmsgPushList, pushPlusSend, pushPlusQQSend, pushPlusAppSend, pushPlusAll, pushProductSegments, productsHtml, priceChangeHtml, qmsgSend, qmsgStatus, qmsgSendChecked, fallbackForQmsg, QMSG_STATUS_TEXT };
