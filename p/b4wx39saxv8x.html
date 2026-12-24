@@ -206,7 +206,7 @@ body.locked .overview,body.locked .panel,body.locked #panelMain{display:none!imp
     </div>
     <input id="pmin" class="num" type="number" placeholder="最低价" oninput="render()">
     <input id="pmax" class="num" type="number" placeholder="最高价" oninput="render()">
-    <label class="switch"><input type="checkbox" id="onlyNew" onchange="render()"><span class="track"></span>只看新上</label>
+    <label class="switch"><input type="checkbox" id="onlyNew" onchange="render()"><span class="track"></span>只看更新</label>
   </div>
   <div id="err"></div>
   <div class="grid" id="grid"></div>
@@ -415,6 +415,15 @@ function render() {
   const pmax = parseFloat(document.getElementById('pmax').value);
   const onlyNew = document.getElementById('onlyNew').checked;
 
+  // 分段按钮带数量，且当前场次（时段）商品排最前，避免被秒杀商品挤到后面看不到
+  const cnt = { all: all.length, stage: 0, flash: 0, main: 0 };
+  all.forEach(p => { if (cnt[p.source] != null) cnt[p.source]++; });
+  const segNames = { all: '全部', stage: '时段', flash: '秒杀', main: '楼层' };
+  document.querySelectorAll('#srcSeg button').forEach(b => {
+    const k = b.dataset.src;
+    b.textContent = (segNames[k] || k) + ' ' + (cnt[k] || 0);
+  });
+
   const list = all.filter(p => {
     if (SRC_FILTER !== 'all' && p.source !== SRC_FILTER) return false;
     if (q && !((p.name || '') + ' ' + p.sku + ' ' + (p.shop || '')).toLowerCase().includes(q)) return false;
@@ -424,7 +433,7 @@ function render() {
     if (onlyNew && p.streak !== 1) return false;
     return true;
   }).sort((a, b) => {
-    const order = { flash: 0, stage: 1, main: 2 };
+    const order = { stage: 0, flash: 1, main: 2 };
     const oa = order[a.source] == null ? 3 : order[a.source];
     const ob = order[b.source] == null ? 3 : order[b.source];
     if (oa !== ob) return oa - ob;
